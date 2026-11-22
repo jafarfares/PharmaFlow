@@ -1,6 +1,7 @@
 "use client";
 
 import Error from "@/components/shared/error/Error"
+
 type StaffErrorProps = {
   message: string;
 };

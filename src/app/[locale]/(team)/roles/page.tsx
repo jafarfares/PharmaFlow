@@ -1,7 +1,8 @@
+import {RolesTable} from "@/features/roles/roles"
 export default function CategoriesPage(){
     return(
-        <>
-           <h2>hello</h2>
-        </>
+        <main>
+           <RolesTable/>
+        </main>
     )
 }
