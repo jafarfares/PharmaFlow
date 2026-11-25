@@ -101,7 +101,14 @@
       "Created At":"Created At",
       "Last Updated":"Last Updated",
       "Back":"Back",
-      "No product image":"No product image"
+      "No product image":"No product image",
+      "Brand Name":"Brand Name",
+      "SKU":"SKU",
+      "Category":"Category",
+      "Dosage":"Dosage",
+      "Manufacturer":"Manufacturer",
+      "Compound":"Compound",
+      "Dosage Form":"Dosage Form"
 
     },
     "columns": {
@@ -124,7 +131,23 @@
       "edit": "Edit product",
       "delete": "Delete product"
     }
-    
-  
+  },
+  "Categories":{
+    "Categories":"Categories",
+    "Manage your Categories and catalog":"Manage your Categories and catalog",
+    "Search Caregorie":"Search Caregorie",
+    "Add Caregorie":"Add Caregorie",
+    "This data is not available":"This data is not available",
+    "table":{
+       "ID":"ID",
+       "Name":"Name",
+       "CreatedAt":"CreatedAt",
+       "UpdatedAt":"UpdatedAt",
+       "Edit": "Edit",
+       "Delete": "Delete",
+       "SelectAll":"SelectAll",
+       "SelectRow":"SelectRow"
+    }
   }
+  
 }

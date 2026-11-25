@@ -95,7 +95,14 @@
       "Created At":"تاريخ الانشاء",
       "Last Updated":"اخر تحديث",
       "Back":"رجوع",
-      "No product image":"لا توجد صورة لهذا المنتج"
+      "No product image":"لا توجد صورة لهذا المنتج",
+      "Brand Name":"اسم العلامة التجارية",
+      "SKU":"رمز تعريف المنتج",
+      "Category":"النوع",
+      "Dosage":"الجرعة",
+      "Manufacturer":"الجهة المُصنِّعة",
+      "Compound":"مُجَمَّع",
+      "Dosage Form":"الشكل الصيدلاني"
     },
     "columns": {
       "id": "المعرّف",
@@ -116,6 +123,23 @@
       "selectRow": "تحديد الصف",
       "edit": "تعديل المنتج",
       "delete": "حذف المنتج"
+    }
+  },
+  "Categories":{
+    "Categories":"الانواع",
+    "Manage your Categories and catalog":"ادر انوع منتجاتك و كاتلوجك",
+    "Search Caregorie":"ابحث عن نوع منتج",
+    "Add Caregorie":"اضافة نوع",
+    "This data is not available":"هذه البيانات غير متوفرة",
+    "table":{
+       "ID":"المعرف",
+       "Name":"الاسم",
+       "CreatedAt":"تاريخ الانشاء",
+       "UpdatedAt":"تاريخ التحديث",
+       "Edit": "تعديل",
+       "Delete": "حذف",
+       "SelectAll":"جلب الكل",
+       "SelectRow":"جلب صف"
     }
   }
 }

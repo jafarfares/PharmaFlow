@@ -16,9 +16,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+// interface DataTableProps<TData extends { id: string | number }> {
+//   columns: ColumnDef<typeof dataTableFeatures, TData>[];
+//   data: TData[];
 interface DataTableProps<TData extends { id: string | number }> {
   columns: ColumnDef<typeof dataTableFeatures, TData>[];
   data: TData[];
+
 
   pagination?: {
     currentPage: number;
@@ -36,6 +40,7 @@ export default function DataTable<TData extends { id: string | number }>({
   const locale = useLocale();
   const isRTL = locale === "ar";
 
+  // const table = useTable<typeof dataTableFeatures, TData>({
   const table = useTable<typeof dataTableFeatures, TData>({
     features: dataTableFeatures,
     data,

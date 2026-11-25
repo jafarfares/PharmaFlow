@@ -173,43 +173,43 @@ export default function ShowProduct() {
 
               <InfoItem
                 icon={<Barcode />}
-                label="SKU"
+                label={t("SKU")}
                 value={product.sku}
               />
 
               <InfoItem
                 icon={<Tag />}
-                label="Brand Name"
+                label={t("Brand Name")}
                 value={product.brand_name}
               />
 
               <InfoItem
                 icon={<Factory />}
-                label="Manufacturer"
+                label={t("Manufacturer")}
                 value={product.manufacturer?.name}
               />
 
               <InfoItem
                 icon={<Package />}
-                label="Category"
+                label={t("Category")}
                 value={product.category?.name}
               />
 
               <InfoItem
                 icon={<FlaskConical />}
-                label="Compound"
+                label={t("Compound")}
                 value={product.compound}
               />
 
               <InfoItem
                 icon={<Pill />}
-                label="Dosage"
+                label={t("Dosage")}
                 value={product.dosage}
               />
 
               <InfoItem
                 icon={<Package />}
-                label="Dosage Form"
+                label={t("Dosage Form")}
                 value={product.dosage_form}
               />
 
@@ -223,7 +223,7 @@ export default function ShowProduct() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <FileText className="size-5 text-muted-foreground" />
-            {("Product Description")}
+            {t("Product Description")}
           </CardTitle>
         </CardHeader>
 
@@ -246,13 +246,13 @@ export default function ShowProduct() {
         <CardContent className="grid gap-5 sm:grid-cols-2">
           <InfoItem
             icon={<CalendarDays />}
-            label="Created At"
+            label={t("Created At")}
             value={new Date(product.created_at).toLocaleDateString()}
           />
 
           <InfoItem
             icon={<CalendarDays />}
-            label="Last Updated"
+            label={t("Last Updated")}
             value={new Date(product.updated_at).toLocaleDateString()}
           />
         </CardContent>
