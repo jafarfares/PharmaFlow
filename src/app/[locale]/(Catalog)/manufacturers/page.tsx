@@ -1,7 +1,8 @@
-export default function CategoriesPage(){
+import Manufacturer from "@/features/manufacturer/manufacturer-page"
+export default function ManufacturerPage(){
     return(
         <>
-           <h2>hello</h2>
+           <Manufacturer/>
         </>
     )
 }

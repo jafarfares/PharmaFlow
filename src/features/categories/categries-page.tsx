@@ -40,13 +40,14 @@ export default function Categories() {
 
   const [updateOpen, setUpdateOpen] = useState(false);
 
-const [selectedCategory, setSelectedCategory] =
-  useState<Category | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
+    null,
+  );
 
-const handleEdit = (category: Category) => {
-  setSelectedCategory(category);
-  setUpdateOpen(true);
-};
+  const handleEdit = (category: Category) => {
+    setSelectedCategory(category);
+    setUpdateOpen(true);
+  };
   const handleDelete = (category: Category) => {
     setCategoryToDelete(category);
   };
@@ -91,10 +92,10 @@ const handleEdit = (category: Category) => {
       <Search />
 
       <UpdateCategoryDialog
-  open={updateOpen}
-  onOpenChange={setUpdateOpen}
-  category={selectedCategory}
-/>
+        open={updateOpen}
+        onOpenChange={setUpdateOpen}
+        category={selectedCategory}
+      />
 
       <DataTable
         columns={columns}

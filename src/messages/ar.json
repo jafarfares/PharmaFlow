@@ -90,19 +90,19 @@
     "show product": {
       "Product Details": "تفاصيل المنتج",
       "View complete information about this product": "عرض العلومات الكاملة حول هذا المنتج",
-      "Product Description":"وصف المنتج",
-      "Additional Information":"معلومات إضافية",
-      "Created At":"تاريخ الانشاء",
-      "Last Updated":"اخر تحديث",
-      "Back":"رجوع",
-      "No product image":"لا توجد صورة لهذا المنتج",
-      "Brand Name":"اسم العلامة التجارية",
-      "SKU":"رمز تعريف المنتج",
-      "Category":"النوع",
-      "Dosage":"الجرعة",
-      "Manufacturer":"الجهة المُصنِّعة",
-      "Compound":"مُجَمَّع",
-      "Dosage Form":"الشكل الصيدلاني"
+      "Product Description": "وصف المنتج",
+      "Additional Information": "معلومات إضافية",
+      "Created At": "تاريخ الانشاء",
+      "Last Updated": "اخر تحديث",
+      "Back": "رجوع",
+      "No product image": "لا توجد صورة لهذا المنتج",
+      "Brand Name": "اسم العلامة التجارية",
+      "SKU": "رمز تعريف المنتج",
+      "Category": "النوع",
+      "Dosage": "الجرعة",
+      "Manufacturer": "الجهة المُصنِّعة",
+      "Compound": "مُجَمَّع",
+      "Dosage Form": "الشكل الصيدلاني"
     },
     "columns": {
       "id": "المعرّف",
@@ -125,21 +125,79 @@
       "delete": "حذف المنتج"
     }
   },
-  "Categories":{
-    "Categories":"الانواع",
-    "Manage your Categories and catalog":"ادر انوع منتجاتك و كاتلوجك",
-    "Search Caregorie":"ابحث عن نوع منتج",
-    "Add Caregorie":"اضافة نوع",
-    "This data is not available":"هذه البيانات غير متوفرة",
-    "table":{
-       "ID":"المعرف",
-       "Name":"الاسم",
-       "CreatedAt":"تاريخ الانشاء",
-       "UpdatedAt":"تاريخ التحديث",
-       "Edit": "تعديل",
-       "Delete": "حذف",
-       "SelectAll":"جلب الكل",
-       "SelectRow":"جلب صف"
+  "Categories": {
+    "Categories": "الانواع",
+    "Manage your Categories and catalog": "ادر انوع منتجاتك و كاتلوجك",
+    "Search Caregorie": "ابحث عن نوع منتج",
+    "Add Caregorie": "اضافة نوع",
+    "This data is not available": "هذه البيانات غير متوفرة",
+    "table": {
+      "ID": "المعرف",
+      "Name": "الاسم",
+      "CreatedAt": "تاريخ الانشاء",
+      "UpdatedAt": "تاريخ التحديث",
+      "Edit": "تعديل",
+      "Delete": "حذف",
+      "SelectAll": "جلب الكل",
+      "SelectRow": "جلب صف"
+    }
+  },
+  "Manufacturer": {
+    "Manufacturer": "الشركة المصنعة",
+    "Manage your Manufacturer and catalog": "إدارة الشركة المصنعة والكتالوج",
+    "Search Manufacturer": "البحث عن شركة مصنعة",
+    "Add Manufacturer": "إضافة شركة مصنعة",
+    "Failed to load manufacturers": "تعذر تحميل الشركات المصنعة",
+    "table": {
+      "name": "الاسم",
+      "country": "البلد",
+      "createdAt": "تاريخ الإنشاء",
+      "actions": "الإجراءات",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "deleteDialog": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد أنك تريد حذف الشركة المصنّعة \"{name}\"؟",
+      "cancel": "إلغاء",
+      "confirm": "حذف",
+      "deleting": "جاري الحذف..."
+    },
+    "details": {
+      "title": "تفاصيل الشركة المصنّعة",
+      "description": "عرض معلومات الشركة المصنّعة والصور المرتبطة بها.",
+      "back": "رجوع",
+      "error": "فشل تحميل تفاصيل الشركة المصنّعة.",
+      "information": "المعلومات الأساسية",
+      "informationDescription": "المعلومات العامة الخاصة بالشركة المصنّعة.",
+      "name": "اسم الشركة المصنّعة",
+      "country": "الدولة",
+      "mainImage": "الصورة الرئيسية",
+      "noImages": "لا توجد صورة متاحة",
+      "dates": "معلومات التواريخ",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "آخر تحديث",
+      "gallery": "معرض الصور",
+      "galleryDescription": "الصور المرتبطة بهذه الشركة المصنّعة.",
+      "noAdditionalImages": "لا توجد صور إضافية."
+    },
+    "update": {
+      "success": "تم تحديث الشركة المصنّعة بنجاح.",
+      "error": "تعذر تحديث الشركة المصنّعة."
+    },
+    "editDialog": {
+      "title": "تعديل الشركة المصنّعة",
+      "description": "تعديل معلومات الشركة المصنّعة {name}.",
+      "name": "اسم الشركة المصنّعة",
+      "namePlaceholder": "أدخل اسم الشركة المصنّعة",
+      "country": "الدولة",
+      "countryPlaceholder": "أدخل الدولة",
+      "image": "صورة الشركة المصنّعة",
+      "imageHint": "اختر صورة جديدة فقط إذا كنت تريد استبدال الصورة الحالية.",
+      "selectedFile": "الملف المحدد: {name}",
+      "cancel": "إلغاء",
+      "save": "حفظ التعديلات",
+      "saving": "جاري الحفظ..."
     }
   }
 }

@@ -88,28 +88,27 @@
   "Products": {
     "Products": "Products",
     "Manage your products and catalog": "Manage your products and catalog",
-    "Add Product":"Add Product",
-    "All Status":"All Status",
-    "Active":"Active",
-    "Inactive":"Inactive",
-    "Search Product":"Search Product",
-    "show product":{
-      "Product Details":"Product Details", 
-      "View complete information about this product":"View complete information about this product",
-      "Product Description":"Product Description",
-      "Additional Information":"Additional Information",
-      "Created At":"Created At",
-      "Last Updated":"Last Updated",
-      "Back":"Back",
-      "No product image":"No product image",
-      "Brand Name":"Brand Name",
-      "SKU":"SKU",
-      "Category":"Category",
-      "Dosage":"Dosage",
-      "Manufacturer":"Manufacturer",
-      "Compound":"Compound",
-      "Dosage Form":"Dosage Form"
-
+    "Add Product": "Add Product",
+    "All Status": "All Status",
+    "Active": "Active",
+    "Inactive": "Inactive",
+    "Search Product": "Search Product",
+    "show product": {
+      "Product Details": "Product Details",
+      "View complete information about this product": "View complete information about this product",
+      "Product Description": "Product Description",
+      "Additional Information": "Additional Information",
+      "Created At": "Created At",
+      "Last Updated": "Last Updated",
+      "Back": "Back",
+      "No product image": "No product image",
+      "Brand Name": "Brand Name",
+      "SKU": "SKU",
+      "Category": "Category",
+      "Dosage": "Dosage",
+      "Manufacturer": "Manufacturer",
+      "Compound": "Compound",
+      "Dosage Form": "Dosage Form"
     },
     "columns": {
       "id": "ID",
@@ -132,22 +131,79 @@
       "delete": "Delete product"
     }
   },
-  "Categories":{
-    "Categories":"Categories",
-    "Manage your Categories and catalog":"Manage your Categories and catalog",
-    "Search Caregorie":"Search Caregorie",
-    "Add Caregorie":"Add Caregorie",
-    "This data is not available":"This data is not available",
-    "table":{
-       "ID":"ID",
-       "Name":"Name",
-       "CreatedAt":"CreatedAt",
-       "UpdatedAt":"UpdatedAt",
-       "Edit": "Edit",
-       "Delete": "Delete",
-       "SelectAll":"SelectAll",
-       "SelectRow":"SelectRow"
+  "Categories": {
+    "Categories": "Categories",
+    "Manage your Categories and catalog": "Manage your Categories and catalog",
+    "Search Caregorie": "Search Caregorie",
+    "Add Caregorie": "Add Caregorie",
+    "This data is not available": "This data is not available",
+    "table": {
+      "ID": "ID",
+      "Name": "Name",
+      "CreatedAt": "CreatedAt",
+      "UpdatedAt": "UpdatedAt",
+      "Edit": "Edit",
+      "Delete": "Delete",
+      "SelectAll": "SelectAll",
+      "SelectRow": "SelectRow"
+    }
+  },
+  "Manufacturer": {
+    "Manufacturer": "Manufacturer",
+    "Manage your Manufacturer and catalog": "Manage your Manufacturer and catalog",
+    "Search Manufacturer": "Search Manufacturer",
+    "Add Manufacturer": "Add Manufacturer",
+    "Failed to load manufacturers": "Failed to load manufacturers",
+    "table": {
+      "name": "Name",
+      "country": "Country",
+      "createdAt": "Created At",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "deleteDialog": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete \"{name}\"?",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "details": {
+      "title": "Manufacturer Details",
+      "description": "View manufacturer information and associated images.",
+      "back": "Back",
+      "error": "Failed to load manufacturer details.",
+      "information": "Basic Information",
+      "informationDescription": "General information about this manufacturer.",
+      "name": "Manufacturer Name",
+      "country": "Country",
+      "mainImage": "Main Image",
+      "noImages": "No image available",
+      "dates": "Date Information",
+      "createdAt": "Created At",
+      "updatedAt": "Last Updated",
+      "gallery": "Image Gallery",
+      "galleryDescription": "Images associated with this manufacturer.",
+      "noAdditionalImages": "No additional images available."
+    },
+    "update": {
+      "success": "Manufacturer updated successfully.",
+      "error": "Manufacturer could not be updated."
+    },
+    "editDialog": {
+      "title": "Edit Manufacturer",
+      "description": "Update the information for {name}.",
+      "name": "Manufacturer Name",
+      "namePlaceholder": "Enter manufacturer name",
+      "country": "Country",
+      "countryPlaceholder": "Enter country",
+      "image": "Manufacturer Image",
+      "imageHint": "Select a new image only if you want to replace the current one.",
+      "selectedFile": "Selected file: {name}",
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "saving": "Saving..."
     }
   }
-  
 }
