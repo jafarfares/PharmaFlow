@@ -3,8 +3,8 @@
 import MediaImage from "@/components/shared/media-image";
 import { useLocale, useTranslations } from "next-intl";
 import type { CategoryDetails } from "@/features/categories/types/show-categories-type";
-import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
-import ErrorView from "@/components/shared/error/Error";
+import Loading from "@/app/[locale]/loading";
+import StaffError from "@/app/[locale]/error";
 import useShowCategories from "@/features/categories/hooks/useShowCategories";
 
 interface CategoryDetailsProps {
@@ -16,12 +16,12 @@ export default function CategoryDetailsContainer({ id }: CategoryDetailsProps) {
   const { data: category, isPending, isError } = useShowCategories(id);
 
   if (!Number.isInteger(id) || id <= 0) {
-    return <ErrorView message={t("invalidCategoryId")} />;
+    return <StaffError message={t("invalidCategoryId")} />;
   }
 
-  if (isPending) return <FullPageLoader />;
+  if (isPending) return <Loading />;
   if (isError || !category) {
-    return <ErrorView message={t("failedToLoadCategoryDetails")} />;
+    return <StaffError message={t("failedToLoadCategoryDetails")} />;
   }
 
   return <CategoryDetailsView category={category} />;

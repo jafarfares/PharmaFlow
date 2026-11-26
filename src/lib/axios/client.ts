@@ -1,10 +1,9 @@
 
 import axios from "axios";
-import { env } from "@/lib/env";
+import { getBackendApiUrl } from "@/lib/env";
 import { getAccessToken } from "@/lib/axios/token";
 
 const api = axios.create({
-  baseURL: env.backendApiUrl,
   headers: {
    Accept: "application/json",
    "Content-Type": "application/json",
@@ -15,6 +14,8 @@ const api = axios.create({
 
 // عند انتهاء الصلاحية أو توكن غير صالح
 api.interceptors.request.use((config) => {
+  // Resolved per request so a missing variable never breaks the build.
+  config.baseURL = config.baseURL ?? getBackendApiUrl();
   if (typeof window !== "undefined") {
     const token = getAccessToken();
     if (token) config.headers.set("Authorization", `Bearer ${token}`);

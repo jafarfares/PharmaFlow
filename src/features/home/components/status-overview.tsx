@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import type { UseQueryResult } from "@tanstack/react-query";
 
 import { Link } from "@/i18n/navigation";
-import { Skeleton } from "@/components/ui/skeleton";
 import useGetProduct from "@/features/product/hooks/useGetProducts";
 import useGetCategories from "@/features/categories/hooks/useGetCategories";
 import useGetManufacturer from "@/features/manufacturer/hooks/useGetManufacturer";
@@ -27,7 +26,7 @@ function Stat({ label, href, value, query }: StatProps) {
       <p className="text-sm text-muted-foreground">{label}</p>
       <div className="mt-2 text-2xl font-semibold tabular-nums">
         {query.isPending ? (
-          <Skeleton className="h-8 w-16" />
+          <span aria-busy="true">…</span>
         ) : query.isError ? (
           "—"
         ) : (

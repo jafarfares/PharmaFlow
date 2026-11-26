@@ -1,6 +1,6 @@
 "use client";
 
-import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
+import Loading from "@/app/[locale]/loading";
 import StaffError from "@/app/[locale]/error";
 import StaffTable from "@/features/staff/staff";
 import { useTranslations } from "next-intl";
@@ -18,7 +18,7 @@ export default function StaffPage() {
     );
   }
 
-  if (isPending || !data) return <FullPageLoader />;
+  if (isPending || !data) return <Loading />;
 
   return <StaffTable staffData={data.data} />;
 }

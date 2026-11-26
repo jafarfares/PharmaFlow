@@ -8,6 +8,8 @@ import DataTable from "@/components/shared/data-table/data-table";
 import useGetProduct from "@/features/product/hooks/useGetProducts";
 import { getProductColumns } from "@/features/product/columns";
 import { useTranslations } from "next-intl";
+import Loading from "@/app/[locale]/loading";
+import StaffError from "@/app/[locale]/error";
 import HeaderProduct from "@/features/product/components/header/header-prodect";
 import Search from "@/features/product/components/search&create/search"
 import useDeleteProduct from "@/features/product/hooks/useDeleteProduct";
@@ -68,9 +70,9 @@ export default function ProductsPage() {
     });
   }, [data, search, status]);
 
-  if (isPending) return <p>{tl("loading")}</p>;
+  if (isPending) return <Loading />;
 
-  if (isError) return <p>{tl("loadFailed")}</p>;
+  if (isError) return <StaffError message={tl("loadFailed")} />;
 
   return (
     <main className="space-y-4 p-4">

@@ -1,6 +1,6 @@
 "use client";
 
-import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
+import Loading from "@/app/[locale]/loading";
 import StaffError from "@/app/[locale]/error";
 import StaffEditForm from "@/features/staff/components/StaffEditForm";
 import useStaffById from "@/features/staff/hooks/useStaffById";
@@ -30,7 +30,7 @@ export default function EditStaffPage() {
     );
   }
 
-  if (staffQuery.isPending || !staffQuery.data) return <FullPageLoader />;
+  if (staffQuery.isPending || !staffQuery.data) return <Loading />;
 
   return (
     <main className="space-y-5 p-6">

@@ -1,20 +1,21 @@
 /**
- * Validated public environment. Fails fast with a readable message instead of
- * letting every request fail silently when the API URL is missing.
+ * Public environment, validated lazily.
+ *
+ * Validation happens the first time a value is read (i.e. on the first API
+ * request), not when the module is imported. Importing at build time must not
+ * fail, because Next prerenders pages while `NEXT_PUBLIC_*` variables may not
+ * be configured yet. Set the variable in Vercel (Project Settings ->
+ * Environment Variables) so it is also inlined into the client bundle.
  */
-function required(name: string, value: string | undefined): string {
+export function getBackendApiUrl(): string {
+  // NEXT_PUBLIC_* values must be referenced statically so Next can inline them.
+  const value = process.env.NEXT_PUBLIC_BACKEND_API_URL;
+
   if (!value || !value.trim()) {
     throw new Error(
-      `Missing environment variable ${name}. Add it to .env (see README).`,
+      "Missing environment variable NEXT_PUBLIC_BACKEND_API_URL. Add it to .env or to your hosting provider's environment variables (see README).",
     );
   }
+
   return value;
 }
-
-export const env = {
-  // NEXT_PUBLIC_* values must be referenced statically so Next can inline them.
-  backendApiUrl: required(
-    "NEXT_PUBLIC_BACKEND_API_URL",
-    process.env.NEXT_PUBLIC_BACKEND_API_URL,
-  ),
-};

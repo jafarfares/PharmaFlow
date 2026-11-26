@@ -9,7 +9,7 @@ import {
 
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
+import Loading from "@/app/[locale]/loading";
 import AuthGuard from "@/components/shared/auth/access-token"
 // Static on purpose: reading `params` in generateMetadata() blocks prefetching
 // under cacheComponents. The title is language-neutral for that reason.
@@ -53,7 +53,7 @@ export default async function LocaleLayout({
         className="min-h-screen"
       >
         <Toaster>
-          <Suspense fallback={<FullPageLoader />}>
+          <Suspense fallback={<Loading />}>
             <AuthGuard>{children}</AuthGuard>
           </Suspense>
         </Toaster>

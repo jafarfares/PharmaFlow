@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
-import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
+import Loading from "@/app/[locale]/loading";
 import api from "@/lib/axios/client";
 import UpdateRole from "@/features/roles/components/update/update-role";
 import type { Role } from "@/features/roles/types/role.type";
@@ -26,7 +26,7 @@ export default function UpdateRolesPage() {
   });
 
   if (!isValidId) return <p className="p-6">{t("invalidId")}</p>;
-  if (roleQuery.isPending) return <FullPageLoader />;
+  if (roleQuery.isPending) return <Loading />;
   if (roleQuery.error || !roleQuery.data) {
     return <p role="alert" className="p-6 text-red-500">{t("loadOneFailed")}</p>;
   }
