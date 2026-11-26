@@ -4,6 +4,7 @@
 import { useParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 
 import UpdateProductForms from "@/features/product/components/update-product/update-product";
@@ -15,6 +16,7 @@ import useUpdateProduct from "@/features/product/hook/useUpdateProduct";
 import StaffError from "@/app/[locale]/error";
 
 export default function UpdatePage() {
+  const tl = useTranslations("ProductsPage");
   const params = useParams<{ id: string }>();
   const productId = Number(params.id);
   const router = useRouter();
@@ -55,7 +57,7 @@ export default function UpdatePage() {
     !lookups
   ) {
     return (
-      <StaffError message="Failed to load product information." />
+      <StaffError message={tl("loadFailed")} />
     );
   }
 
@@ -96,19 +98,7 @@ export default function UpdatePage() {
           },
         }, {
           onSuccess: () => {
-            toast.add({
-              type: "success",
-              description: "تم تعديل المنتج بنجاح.",
-              priority: "high",
-            });
             router.replace("/products");
-          },
-          onError: (error) => {
-            toast.add({
-              type: "error",
-              description: getUpdateProductErrorMessage(error),
-              priority: "high",
-            });
           },
         });
       }}
@@ -116,7 +106,7 @@ export default function UpdatePage() {
   );
 }
 
-function getUpdateProductErrorMessage(error: unknown): string {
+function getUpdateProductErrorMessage(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error)) {
     const responseData: unknown = error.response?.data;
     if (responseData && typeof responseData === "object") {
@@ -140,5 +130,5 @@ function getUpdateProductErrorMessage(error: unknown): string {
 
   return error instanceof Error
     ? error.message
-    : "فشل تعديل المنتج. حاول مرة أخرى.";
+    : fallback;
 }

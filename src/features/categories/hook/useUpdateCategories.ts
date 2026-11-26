@@ -5,8 +5,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import UpdateCategories from "@/features/categories/api/patch-categories/update-categories";
 import type { updateCategories } from "@/features/categories/types/update-categories-type";
 import { toast } from "@/components/ui/toast";
+import { useTranslations } from "next-intl";
 
 export default function useUpdateCategories() {
+  const t = useTranslations("CategoryDialogs");
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -21,7 +23,7 @@ export default function useUpdateCategories() {
     onSuccess: () => {
         toast.add({
         type: "success",
-        description: "Category updated successfully.",
+        description: t("updated"),
         priority: "high",
       });
       queryClient.invalidateQueries({
@@ -32,7 +34,7 @@ export default function useUpdateCategories() {
     onError: () => {
       toast.add({
         type: "error",
-        description: "Failed to update category. Please try again.",
+        description: t("updateFailed"),
         priority: "high",
       });
     },

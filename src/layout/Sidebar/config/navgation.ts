@@ -1,5 +1,4 @@
 import {
-  House,
   PanelsTopLeft,
   Package,
   MessagesSquare,
@@ -14,12 +13,6 @@ export const data = {
     avatar: "/avatars/shadcn.jpg",
   },
   navMain: [
-    {
-      title: "Home",
-      url: "/",
-      icon: House,
-      isActive: true,
-    },
     {
       title: "Platform Management",
       url: "#",

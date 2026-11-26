@@ -5,8 +5,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AddManufacturer } from "@/features/manufacturer/api/post-manufacturer/post-manufacturer";
 import type { CreateManufacturer } from "@/features/manufacturer/types/post-manufacturer";
 import { toast } from "@/components/ui/toast";
+import { useTranslations } from "next-intl";
 
 export default function usePostManufacturer() {
+  const t = useTranslations("ManufacturerDialog");
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -15,7 +17,7 @@ export default function usePostManufacturer() {
     onSuccess: () => {
       toast.add({
         type: "success",
-        description: "Manufacturer created successfully.",
+        description: t("created"),
         priority: "high",
       });
 
@@ -29,7 +31,7 @@ export default function usePostManufacturer() {
 
       toast.add({
         type: "error",
-        description: "Failed to create manufacturer.",
+        description: t("createFailed"),
         priority: "high",
       });
     },

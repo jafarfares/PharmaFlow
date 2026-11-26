@@ -1,4 +1,4 @@
-import { Plane } from "lucide-react";
+import { Truck } from "lucide-react";
 import { useTranslations } from "next-intl";
 export default function Logo() {
   const t = useTranslations("Login");
@@ -6,7 +6,7 @@ export default function Logo() {
     <>
       <div className="mb-3 flex items-center justify-center gap-1">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-white">
-          <Plane size={35} />
+          <Truck size={35} />
         </div>
       </div>
 

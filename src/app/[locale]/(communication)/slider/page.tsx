@@ -1,7 +1,5 @@
-export default function CategoriesPage(){
-    return(
-        <>
-           <h2>hello</h2>
-        </>
-    )
+import Slider from "@/features/slider/slider-page";
+
+export default function SliderPage() {
+  return <Slider />;
 }

@@ -1,9 +1,13 @@
+import { useTranslations } from "next-intl";
+
 export default function Header() {
+  const t = useTranslations("Staff");
+
   return (
     <header>
-      <h1 className="text-2xl font-semibold">Edit staff member</h1>
+      <h1 className="text-2xl font-semibold">{t("editTitle")}</h1>
       <p className="text-sm text-muted-foreground">
-        Update the staff member details below.
+        {t("editDescription")}
       </p>
     </header>
   );

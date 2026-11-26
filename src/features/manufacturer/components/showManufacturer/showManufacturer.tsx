@@ -1,5 +1,7 @@
 "use client";
 
+import MediaImage from "@/components/shared/media-image";
+
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
@@ -153,19 +155,19 @@ export default function ManufacturerDetails({
             <h2 className="font-semibold">{t("mainImage")}</h2>
           </div>
 
-          <div className="flex min-h-48 items-center justify-center bg-muted/40 p-4">
-            {primaryImage ? (
-              <img
-                src={primaryImage.url}
-                alt={manufacturer.name}
-                className="max-h-56 w-full rounded-lg object-contain"
-              />
-            ) : (
-              <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                <ImageIcon className="h-10 w-10" />
-                <span className="text-sm">{t("noImages")}</span>
-              </div>
-            )}
+          <div className="p-4">
+            <MediaImage
+              src={primaryImage?.url}
+              alt={manufacturer.name}
+              aspect="aspect-[16/9]"
+              priority
+              fallback={
+                <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                  <ImageIcon className="h-10 w-10" />
+                  <span className="text-sm">{t("noImages")}</span>
+                </div>
+              }
+            />
           </div>
         </section>
       </div>
@@ -216,16 +218,13 @@ export default function ManufacturerDetails({
         {otherImages.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {otherImages.map((media) => (
-              <div
+              <MediaImage
                 key={media.id}
-                className="overflow-hidden rounded-lg border bg-muted/30 p-2"
-              >
-                <img
-                  src={media.url}
-                  alt={manufacturer.name}
-                  className="h-36 w-full rounded-md object-contain sm:h-44"
-                />
-              </div>
+                src={media.url}
+                alt={manufacturer.name}
+                aspect="aspect-[4/3]"
+                className="border"
+              />
             ))}
           </div>
         ) : (

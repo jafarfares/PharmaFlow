@@ -1,12 +1,17 @@
+"use client";
+
 
 import { LoaderCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function FullPageLoader() {
+  const t = useTranslations("Loading");
+
   return (
     <main
       className="fixed inset-0 z-50 flex min-h-screen items-center justify-center bg-background"
       role="status"
-      aria-label="Loading"
+      aria-label={t("label")}
     >
       <div className="flex flex-col items-center gap-6">
 
@@ -20,11 +25,11 @@ export default function FullPageLoader() {
         {/* Loading Text */}
         <div className="space-y-2 text-center">
           <h2 className="text-xl font-semibold tracking-tight">
-            Loading your workspace
+            {t("title")}
           </h2>
 
           <p className="text-sm text-muted-foreground">
-            Please wait while we prepare everything for you.
+            {t("description")}
           </p>
         </div>
 

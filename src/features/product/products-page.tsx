@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import DataTable from "@/components/shared/data-table/data-table";
 import useGetProduct from "@/features/product/hook/useGetProducts";
@@ -11,16 +11,23 @@ import HeaderProduct from "@/features/product/components/header/header-prodect";
 import Search from "@/features/product/components/search&create/search"
 import useDeleteProduct from "@/features/product/hook/useDeleteProduct";
 import { useRouter } from "next/navigation";
+import ConfirmDeleteDialog from "@/components/shared/confirm-dialog";
+import type { Product } from "@/features/product/types/get-all-products-type";
 import { useLocale } from "next-intl";
 export default function ProductsPage() {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("all");
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null);
   const deleteProduct = useDeleteProduct();
   const router = useRouter();
   const locale = useLocale();
 
-  const { data, isPending, isError } = useGetProduct(page);
+  const { data, isPending, isError } = useGetProduct(page, pageSize);
 
   const t = useTranslations("Products.columns");
+  const tl = useTranslations("ProductsPage");
 
   const columns = getProductColumns({
     labels: {
@@ -35,31 +42,72 @@ export default function ProductsPage() {
       router.push(`/${locale}/products/${product.id}/edit`);
     },
     onDelete: (product) => {
-      deleteProduct.mutate(product.id)
+      setProductToDelete(product);
     },
     onShow: (product) => {
   router.push(`/${locale}/products/${product.id}/show-product`);
 },
 });
 
-  if (isPending) return <p>Loading products...</p>;
+  const rows = useMemo(() => {
+    const query = search.trim().toLowerCase();
 
-  if (isError) return <p>Failed to load products.</p>;
+    return (data?.data ?? []).filter((product) => {
+      const matchesSearch =
+        !query ||
+        [product.name, product.scientific_name, product.brand_name, product.sku]
+          .filter(Boolean)
+          .some((value) => String(value).toLowerCase().includes(query));
+      const matchesStatus =
+        status === "all" ||
+        (status === "active" ? product.is_active : !product.is_active);
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [data, search, status]);
+
+  if (isPending) return <p>{tl("loading")}</p>;
+
+  if (isError) return <p>{tl("loadFailed")}</p>;
 
   return (
     <main className="space-y-4 p-4">
     <HeaderProduct/>
-    <Search/>
+    <Search
+      search={search}
+      onSearchChange={setSearch}
+      status={status}
+      onStatusChange={setStatus}
+    />
     <DataTable
       columns={columns}
-      data={data?.data ?? []}
+      data={rows}
       pagination={{
         currentPage: page,
         lastPage: data?.meta.last_page ?? 1,
         total: data?.meta.total ?? 0,
         onPageChange: setPage,
+          pageSize,
+          onPageSizeChange: (size: number) => {
+            setPageSize(size);
+            setPage(1);
+          },
       }}
     />
+      <ConfirmDeleteDialog
+        open={productToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setProductToDelete(null);
+        }}
+        name={productToDelete?.name}
+        isPending={deleteProduct.isPending}
+        onConfirm={() => {
+          if (!productToDelete) return;
+          deleteProduct.mutate(productToDelete.id, {
+            onSettled: () => setProductToDelete(null),
+          });
+        }}
+      />
     </main>
   );
 }

@@ -1,7 +1,5 @@
-export default function CategoriesPage(){
-    return(
-        <>
-           <h2>hello</h2>
-        </>
-    )
+import Orders from "@/features/order/orders-page";
+
+export default function OrdersPage() {
+  return <Orders />;
 }

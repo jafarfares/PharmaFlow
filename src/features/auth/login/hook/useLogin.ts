@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import { Login } from "@/features/auth/login/api/login";
 import type { LoginRequest } from "@/features/auth/login/types/auth.types";
@@ -13,6 +14,7 @@ import getLoginErrorMessage from "../utils/error/error";
 
 export function useLogin() {
   const router = useRouter();
+  const t = useTranslations("Login");
 
   return useMutation({
     mutationFn: (data: LoginRequest) => Login(data),
@@ -22,7 +24,7 @@ export function useLogin() {
 
       toast.add({
         type: "success",
-        description: "Logged in successfully.",
+        description: t("loggedIn"),
         priority: "high",
       });
 
@@ -32,7 +34,7 @@ export function useLogin() {
     onError: (error) => {
       toast.add({
         type: "error",
-        description: getLoginErrorMessage(error),
+        description: getLoginErrorMessage(error, t),
         priority: "high",
       });
     },

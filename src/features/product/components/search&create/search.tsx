@@ -5,7 +5,14 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
-export default function Search(){
+interface SearchProps {
+  search: string;
+  onSearchChange: (value: string) => void;
+  status: string;
+  onStatusChange: (value: string) => void;
+}
+
+export default function Search({ search, onSearchChange, status, onStatusChange }: SearchProps){
 
   const t=useTranslations("Products");
   const router = useRouter();
@@ -14,12 +21,14 @@ export default function Search(){
     return(
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="relative w-full sm:max-w-sm">
-        <SearchIcon className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
         <Input
           placeholder={t("Search Product")}
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
           
-          className="pl-9"
+          className="ps-9"
         />
       </div>
        <div className="flex flex-wrap items-center gap-2">
@@ -27,7 +36,7 @@ export default function Search(){
           <Plus className="size-4"/>
           {t("Add Product")}
         </Button>
-        <select className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring">
+        <select value={status} onChange={(e) => onStatusChange(e.target.value)} className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring">
           <option value="all">{t("All Status")}</option>
           <option value="active">{t("Active")}</option>
           <option value="inactive">{t("Inactive")}</option>

@@ -13,8 +13,8 @@ import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
 //import { AuthGuard } from "@/components/shared/auth/access-token";
 import AuthGuard from "@/components/shared/auth/access-token"
 export const metadata: Metadata = {
-  title: "My Application",
-  description: "My Dashboard Application",
+  title: "Dashboard | لوحة التحكم",
+  description: "Platform management dashboard",
 };
 
 type Props = {
@@ -40,12 +40,12 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
 
   const direction = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
       <div
         lang={locale}
         dir={direction}

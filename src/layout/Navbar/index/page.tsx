@@ -2,6 +2,7 @@ import BreadCrumb from "@/layout/Navbar/components/BreadCrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import Preferences from "../components/Preferences";
+import NotificationBell from "../components/NotificationBell";
 export default function Navbar() {
   return (
     <header className="flex h-16 shrink-0 items-center w-full">
@@ -15,7 +16,8 @@ export default function Navbar() {
           <BreadCrumb />
         </div>
 
-        <div>
+        <div className="flex items-center gap-2">
+          <NotificationBell />
           {/* <ModeToggle />
           <Suspense fallback={<span className="inline-block h-8 w-20" />}>
             <LanguageSwitcher />

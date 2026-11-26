@@ -2,9 +2,12 @@
 import type { UpdateStaffProps } from "@/features/staff/api/Update/types/update-staff-type";
 import UpdateStaff from "@/features/staff/api/Update/url/updateStaff";
 import type { Staff, StaffResponse } from "@/features/staff/types/staff.type";
+import { useTranslations } from "next-intl";
+import { getApiErrorMessage, notifyError, notifySuccess } from "@/lib/notify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 export default function useStaffUpdate() {
   const queryClient = useQueryClient();
+  const t = useTranslations("Toasts");
   return useMutation({
     mutationFn: (params: UpdateStaffProps) => UpdateStaff(params),
     onSuccess: async (_response, { id, data }) => {
@@ -34,6 +37,10 @@ export default function useStaffUpdate() {
         queryKey: ["staff"],
         exact: true,
       });
+      notifySuccess(t("staffUpdated"));
+    },
+    onError: (error) => {
+      notifyError(getApiErrorMessage(error, t("staffUpdateFailed")));
     },
   });
 }

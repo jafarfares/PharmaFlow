@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState } from "react";
 import {
   Dialog,
@@ -24,6 +26,7 @@ export default function CreateCategoryDialog({
   open,
   onOpenChange,
 }: CreateCategoryDialogProps) {
+  const t = useTranslations("CategoryDialogs");
   const [name, setName] = useState("");
   const [file, setFile] = useState<File | null>(null);
 
@@ -42,7 +45,7 @@ export default function CreateCategoryDialog({
         onSuccess: () => {
           toast.add({
             type: "success",
-            description: "Category created successfully.",
+            description: t("categoryCreatedSuccessfully"),
             priority: "high",
           });
           onOpenChange(false);
@@ -69,7 +72,7 @@ export default function CreateCategoryDialog({
             (typeof firstValidationError === "string" && firstValidationError) ||
             (typeof serverMessage === "string" && serverMessage) ||
             (error instanceof Error && error.message) ||
-            "Failed to create category. Please try again.";
+            t("failedToCreateCategoryPleaseTry");
 
           toast.add({
             type: "error",
@@ -85,12 +88,12 @@ export default function CreateCategoryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Category</DialogTitle>
+          <DialogTitle>{t("createCategory")}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor="category-name">Category Name</label>
+            <label htmlFor="category-name">{t("categoryName")}</label>
             <Input
               id="category-name"
               value={name}
@@ -100,7 +103,7 @@ export default function CreateCategoryDialog({
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="category-image">Category Image</label>
+            <label htmlFor="category-image">{t("categoryImage")}</label>
             <Input
               id="category-image"
               type="file"
@@ -113,7 +116,7 @@ export default function CreateCategoryDialog({
           </div>
 
           <Button type="submit" disabled={isPending || !name.trim() || !file}>
-            {isPending ? "Creating..." : "Create"}
+            {isPending ? t("creating") : t("create")}
           </Button>
         </form>
       </DialogContent>

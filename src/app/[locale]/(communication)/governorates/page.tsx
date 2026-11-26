@@ -1,7 +1,5 @@
-export default function CategoriesPage(){
-    return(
-        <>
-           <h2>hello</h2>
-        </>
-    )
+import Governorate from "@/features/governorate/governorate-page";
+
+export default function GovernoratesPage() {
+  return <Governorate />;
 }

@@ -1,187 +1,159 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { Staff } from "@/features/staff/types/staff.type";
-import {
-  rowSelectionFeature,
-  tableFeatures,
-  useTable,
-  type RowSelectionState,
-} from "@tanstack/react-table";
-import { columns } from "@/features/staff/table/columns";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-
-import Pagination from "@/features/staff/components/Pagination";
+import DataTable from "@/components/shared/data-table/data-table";
+import {
+  FilterSelect,
+  TableActions,
+  TableSearchInput,
+  exportToCsv,
+  useClientPagination,
+} from "@/components/shared/data-table/table-toolbar";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import Header from "@/features/staff/components/header";
-import SearchData from "@/features/staff/components/search";
+import useStaffColumns from "@/features/staff/table/columns";
+import type { Staff, StatusFilter } from "@/features/staff/types/staff.type";
 
 interface StaffTableProps {
   staffData: Staff[];
 }
 
-type StatusFilter = "all" | "active" | "inactive";
-
-const features = tableFeatures({ rowSelectionFeature });
+type PhoneFilter = "all" | "with" | "without";
 
 export default function StaffTable({ staffData }: StaffTableProps) {
-  const [rows, setRows] = useState<Staff[]>(staffData);
+  const t = useTranslations("Staff");
+
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  const [phoneFilter, setPhoneFilter] = useState<PhoneFilter>("all");
 
-  const pageSize = 5;
+  const columns = useStaffColumns();
 
-  useEffect(() => {
-    setRows((currentRows) => {
-      const refreshedById = new Map(
-        staffData.map((staff) => [staff.id, staff] as const),
-      );
-
-      const refreshedInCurrentOrder = currentRows.flatMap((currentStaff) => {
-        const refreshedStaff = refreshedById.get(currentStaff.id);
-        if (!refreshedStaff) return [];
-
-        refreshedById.delete(currentStaff.id);
-        return [refreshedStaff];
-      });
-
-      return [...refreshedInCurrentOrder, ...refreshedById.values()];
-    });
-  }, [staffData]);
-
-  // Search + Filter
   const filteredRows = useMemo(() => {
-    return rows.filter((staff) => {
-      const searchValue = search.toLowerCase();
+    const query = search.trim().toLowerCase();
 
+    return staffData.filter((staff) => {
       const matchesSearch =
-        staff.name.toLowerCase().includes(searchValue) ||
-        staff.email.toLowerCase().includes(searchValue) ||
-        (staff.phone ?? "").toLowerCase().includes(searchValue);
+        !query ||
+        staff.name.toLowerCase().includes(query) ||
+        staff.email.toLowerCase().includes(query) ||
+        (staff.phone ?? "").toLowerCase().includes(query) ||
+        String(staff.id).includes(query);
 
       const matchesStatus =
         statusFilter === "all" ||
-        (statusFilter === "active" && staff.is_active) ||
-        (statusFilter === "inactive" && !staff.is_active);
+        (statusFilter === "active" ? staff.is_active : !staff.is_active);
 
-      return matchesSearch && matchesStatus;
+      const matchesPhone =
+        phoneFilter === "all" ||
+        (phoneFilter === "with" ? !!staff.phone : !staff.phone);
+
+      return matchesSearch && matchesStatus && matchesPhone;
     });
-  }, [rows, search, statusFilter]);
+  }, [staffData, search, statusFilter, phoneFilter]);
 
-  // Pagination
-  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
-
-  useEffect(() => {
-    setCurrentPage((page) => Math.min(page, totalPages));
-  }, [totalPages]);
-
-  const paginatedRows = filteredRows.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize,
+  const { pageItems, pagination, resetPage } = useClientPagination(
+    filteredRows,
+    10,
   );
 
-  // Delete selected rows
-  const deleteSelected = () => {
-    const selectedIds = new Set(table.getSelectedRowIds());
-    const selectedOnFilteredRows = filteredRows.filter((staff) =>
-      selectedIds.has(String(staff.id)),
-    ).length;
-    setRows((previous) =>
-      previous.filter((staff) => !selectedIds.has(String(staff.id))),
-    );
-    setRowSelection({});
-    setCurrentPage((page) =>
-      Math.min(
-        page,
-        Math.max(1, Math.ceil((filteredRows.length - selectedOnFilteredRows) / pageSize)),
-      ),
+  const hasFilters =
+    search !== "" || statusFilter !== "all" || phoneFilter !== "all";
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setPhoneFilter("all");
+    resetPage();
+  };
+
+  const handleExport = () => {
+    exportToCsv(
+      "staff.csv",
+      [
+        t("columns.id"),
+        t("columns.name"),
+        t("columns.email"),
+        t("columns.phone"),
+        t("columns.status"),
+      ],
+      filteredRows.map((staff) => [
+        staff.id,
+        staff.name,
+        staff.email,
+        staff.phone,
+        staff.is_active ? t("status.active") : t("status.inactive"),
+      ]),
     );
   };
 
-  const table = useTable({
-    features,
-    data: paginatedRows,
-    columns,
-    getRowId: (staff) => String(staff.id),
-    state: { rowSelection },
-    onRowSelectionChange: setRowSelection,
-  });
-
   return (
     <div className="space-y-5 p-6">
-      {/* Header */}
-      <Header rows={rows} />
+      <Header rows={staffData} />
 
-      {/* Toolbar */}
-      <SearchData
-        search={search}
-        setSearch={setSearch}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
-        setCurrentPage={setCurrentPage}
-        selectedCount={table.getSelectedRowIds().length}
-        deleteSelected={deleteSelected}
-      />
-
-      {/* Table */}
-      <div className="overflow-hidden rounded-lg border bg-background">
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <table.FlexRender header={header} />
-                    )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-
-          <TableBody>
-            {table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getAllCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      <table.FlexRender cell={cell} />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-32 text-center"
-                >
-                  No staff members found.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-
-        {/* Pagination */}
-        <Pagination
-          currentPage={currentPage}
-          pageSize={pageSize}
-          totalItems={filteredRows.length}
-          totalPages={totalPages}
-          setCurrentPage={setCurrentPage}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <TableSearchInput
+          value={search}
+          onChange={(value) => {
+            setSearch(value);
+            resetPage();
+          }}
+          placeholder={t("searchPlaceholder")}
         />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterSelect
+            value={statusFilter}
+            onChange={(value) => {
+              setStatusFilter(value as StatusFilter);
+              resetPage();
+            }}
+            ariaLabel={t("filters.status")}
+            options={[
+              { value: "all", label: t("filters.allStatus") },
+              { value: "active", label: t("status.active") },
+              { value: "inactive", label: t("status.inactive") },
+            ]}
+          />
+
+          <FilterSelect
+            value={phoneFilter}
+            onChange={(value) => {
+              setPhoneFilter(value as PhoneFilter);
+              resetPage();
+            }}
+            ariaLabel={t("filters.phone")}
+            options={[
+              { value: "all", label: t("filters.anyPhone") },
+              { value: "with", label: t("filters.withPhone") },
+              { value: "without", label: t("filters.withoutPhone") },
+            ]}
+          />
+
+          <TableActions
+            canReset={hasFilters}
+            onReset={resetFilters}
+            onExport={handleExport}
+            exportDisabled={filteredRows.length === 0}
+          />
+
+          <Button nativeButton={false} render={<Link href="/staff/create" />}>
+            <Plus className="size-4" />
+            {t("add")}
+          </Button>
+        </div>
       </div>
+
+      <DataTable
+        columns={columns}
+        data={pageItems}
+        emptyMessage={t("noResults")}
+        pagination={pagination}
+      />
     </div>
   );
 }

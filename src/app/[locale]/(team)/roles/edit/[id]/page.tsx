@@ -11,7 +11,7 @@ import type { Role } from "@/features/roles/types/role.type";
 type RoleResponse = Role | { data: Role };
 
 export default function UpdateRolesPage() {
-  const t = useTranslations("UpdateRole");
+  const t = useTranslations("roles");
   const { id } = useParams<{ id: string }>();
   const roleId = Number(id);
   const isValidId = Number.isInteger(roleId) && roleId > 0;
@@ -24,10 +24,10 @@ export default function UpdateRolesPage() {
     enabled: isValidId,
   });
 
-  if (!isValidId) return <p className="p-6">{"معرّف الدور غير صالح."}</p>;
+  if (!isValidId) return <p className="p-6">{t("invalidId")}</p>;
   if (roleQuery.isPending) return <FullPageLoader />;
   if (roleQuery.error || !roleQuery.data) {
-    return <p role="alert" className="p-6 text-red-500">{"تعذر تحميل بيانات الدور."}</p>;
+    return <p role="alert" className="p-6 text-red-500">{t("loadOneFailed")}</p>;
   }
 
   const role = { ...roleQuery.data, permissions: roleQuery.data.permissions ?? [] };

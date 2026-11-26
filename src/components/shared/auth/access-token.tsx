@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { getAccessToken } from "@/lib/axios/token";
 
 export default function AuthGuard({
@@ -10,6 +11,7 @@ export default function AuthGuard({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const t = useTranslations("Shell");
   const pathname = usePathname();
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -38,7 +40,7 @@ export default function AuthGuard({
   }
 
   if (!isAuthenticated) {
-    return <p>Checking authentication...</p>;
+    return <p>{t("checkingAuth")}</p>;
   }
 
   return <>{children}</>;

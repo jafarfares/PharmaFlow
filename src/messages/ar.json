@@ -16,10 +16,13 @@
     "governorates": "المحافظات",
     "team": "الفريق",
     "staff": "الموظفون",
-    "roles": "الأدوار"
+    "roles": "الأدوار",
+    "my": "إشعاراتي"
   },
   "Home": {
-    "hello": "مرحباً"
+    "hello": "مرحباً",
+    "title": "الرئيسية",
+    "subtitle": "وصول سريع إلى جميع أقسام المنصة."
   },
   "Common": {
     "welcome": "مرحباً",
@@ -41,7 +44,9 @@
     "governorates": "المحافظات",
     "team": "الفريق",
     "staff": "الموظفون",
-    "roles": "الأدوار"
+    "roles": "الأدوار",
+    "platform": "المنصة",
+    "toggle": "تبديل"
   },
   "Login": {
     "Sign in to your account to continue": "سجّل الدخول إلى حسابك للمتابعة",
@@ -51,7 +56,25 @@
     "Enter your password": "أدخل كلمة المرور",
     "Login": "تسجيل الدخول",
     "The selected email is invalid": "عنوان البريد الإلكتروني المحدد غير صالح",
-    "Logging in": "جارٍ تسجيل الدخول"
+    "Logging in": "جارٍ تسجيل الدخول",
+    "hidePassword": "إخفاء كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "loggedIn": "تم تسجيل الدخول بنجاح.",
+    "loggedOut": "تم تسجيل خروجك من هذا الجهاز.",
+    "logoutFailed": "فشل تسجيل الخروج",
+    "errors": {
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "forbidden": "غير مصرّح لك بالدخول إلى هذا الحساب.",
+      "notFound": "الحساب غير موجود.",
+      "server": "خطأ في الخادم. يرجى المحاولة لاحقاً.",
+      "network": "تعذر الاتصال بالخادم.",
+      "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "unexpected": "حدث خطأ غير متوقع."
+    },
+    "validation": {
+      "emailInvalid": "البريد الإلكتروني غير صحيح",
+      "passwordRequired": "كلمة المرور مطلوبة"
+    }
   },
   "UpdateRole": {
     "breadcrumb": "إدارة الأدوار",
@@ -102,7 +125,11 @@
       "Dosage": "الجرعة",
       "Manufacturer": "الجهة المُصنِّعة",
       "Compound": "مُجَمَّع",
-      "Dosage Form": "الشكل الصيدلاني"
+      "Dosage Form": "الشكل الصيدلاني",
+      "loadFailed": "فشل تحميل معلومات المنتج.",
+      "noScientificName": "لا يوجد اسم علمي",
+      "noDescription": "لا يوجد وصف متاح.",
+      "notProvided": "غير متوفر"
     },
     "columns": {
       "id": "المعرّف",
@@ -154,7 +181,9 @@
       "createdAt": "تاريخ الإنشاء",
       "actions": "الإجراءات",
       "edit": "تعديل",
-      "delete": "حذف"
+      "delete": "حذف",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف"
     },
     "deleteDialog": {
       "title": "تأكيد الحذف",
@@ -199,5 +228,751 @@
       "save": "حفظ التعديلات",
       "saving": "جاري الحفظ..."
     }
+  },
+  "Governorates": {
+    "Governorates": "المحافظات",
+    "Manage your governorates": "إدارة المحافظات",
+    "Failed to load governorates": "تعذر تحميل المحافظات",
+    "table": {
+      "id": "المعرف",
+      "name": "الاسم",
+      "visible": "الظهور",
+      "visibleYes": "ظاهرة",
+      "visibleNo": "مخفية",
+      "createdAt": "تاريخ الإنشاء",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف"
+    },
+    "details": {
+      "title": "تفاصيل المحافظة",
+      "description": "عرض معلومات المحافظة.",
+      "back": "رجوع",
+      "error": "فشل تحميل تفاصيل المحافظة.",
+      "information": "المعلومات الأساسية",
+      "informationDescription": "المعلومات العامة الخاصة بالمحافظة.",
+      "id": "المعرف",
+      "name": "اسم المحافظة",
+      "visible": "الظهور",
+      "visibleYes": "ظاهرة",
+      "visibleNo": "مخفية",
+      "dates": "معلومات التواريخ",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "آخر تحديث"
+    }
+  },
+  "Slider": {
+    "Slider": "السلايدر",
+    "Manage your sliders": "إدارة السلايدر",
+    "Add Slider": "إضافة سلايدر",
+    "Failed to load sliders": "تعذر تحميل السلايدر",
+    "table": {
+      "media": "الوسائط",
+      "title": "العنوان",
+      "untitled": "بدون عنوان",
+      "mediaType": "نوع الوسائط",
+      "targetAudience": "الجمهور المستهدف",
+      "status": "الحالة",
+      "active": "التفعيل",
+      "activeYes": "مفعّل",
+      "activeNo": "غير مفعّل",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف"
+    },
+    "options": {
+      "mediaType": {
+        "image": "صورة",
+        "video": "فيديو",
+        "gif": "صورة متحركة (GIF)"
+      },
+      "audience": {
+        "pharmacies": "الصيدليات",
+        "warehouses": "المستودعات",
+        "suppliers": "الموردون"
+      },
+      "status": {
+        "pending": "قيد المراجعة",
+        "approved": "مقبول",
+        "rejected": "مرفوض"
+      }
+    },
+    "form": {
+      "createTitle": "إضافة سلايدر",
+      "createDescription": "ارفع سلايدر جديدًا وحدّد فترة عرضه.",
+      "editTitle": "تعديل السلايدر",
+      "editDescription": "تعديل معلومات السلايدر.",
+      "title": "العنوان",
+      "titlePlaceholder": "أدخل عنوان السلايدر (اختياري)",
+      "mediaType": "نوع الوسائط",
+      "targetAudience": "الجمهور المستهدف",
+      "allAudiences": "غير محدد",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "media": "ملف الوسائط",
+      "mediaHint": "اختر ملفًا جديدًا فقط إذا كنت تريد استبدال الملف الحالي.",
+      "selectedFile": "الملف المحدد: {name}",
+      "cancel": "إلغاء",
+      "create": "إنشاء السلايدر",
+      "save": "حفظ التعديلات",
+      "saving": "جاري الحفظ..."
+    },
+    "deleteDialog": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد أنك تريد حذف السلايدر \"{name}\"؟",
+      "cancel": "إلغاء",
+      "confirm": "حذف",
+      "deleting": "جاري الحذف..."
+    },
+    "create": {
+      "success": "تم إنشاء السلايدر بنجاح.",
+      "error": "تعذر إنشاء السلايدر."
+    },
+    "update": {
+      "success": "تم تحديث السلايدر بنجاح.",
+      "error": "تعذر تحديث السلايدر."
+    },
+    "delete": {
+      "success": "تم حذف السلايدر بنجاح.",
+      "error": "تعذر حذف السلايدر."
+    },
+    "details": {
+      "title": "تفاصيل السلايدر",
+      "description": "عرض معلومات السلايدر والوسائط.",
+      "back": "رجوع",
+      "error": "فشل تحميل تفاصيل السلايدر.",
+      "information": "المعلومات الأساسية",
+      "informationDescription": "المعلومات العامة الخاصة بالسلايدر.",
+      "sliderTitle": "العنوان",
+      "requestedBy": "طلب بواسطة",
+      "mediaType": "نوع الوسائط",
+      "targetAudience": "الجمهور المستهدف",
+      "status": "الحالة",
+      "active": "التفعيل",
+      "activeYes": "مفعّل",
+      "activeNo": "غير مفعّل",
+      "rejectReason": "سبب الرفض",
+      "media": "الوسائط",
+      "noMedia": "لا توجد وسائط متاحة",
+      "dates": "معلومات التواريخ",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ النهاية",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "آخر تحديث"
+    },
+    "filters": {
+      "active": "تصفية حسب التفعيل",
+      "allActive": "الكل (نشط/غير نشط)",
+      "status": "تصفية حسب الحالة",
+      "allStatus": "كل الحالات"
+    }
+  },
+  "Notifications": {
+    "Notifications": "الإشعارات",
+    "Manage all notifications": "إدارة جميع الإشعارات",
+    "My Notifications": "إشعاراتي",
+    "Failed to load notifications": "تعذر تحميل الإشعارات",
+    "unreadSummary": "{count, plural, =0 {لا توجد إشعارات غير مقروءة} one {لديك إشعار غير مقروء واحد} two {لديك إشعاران غير مقروءان} few {لديك # إشعارات غير مقروءة} many {لديك # إشعارًا غير مقروء} other {لديك # إشعار غير مقروء}}",
+    "bellLabelUnread": "{count} إشعارات غير مقروءة",
+    "table": {
+      "id": "المعرف",
+      "title": "العنوان",
+      "type": "النوع",
+      "sender": "المرسل",
+      "audience": "الفئة المستهدفة",
+      "targeted": "مستخدمون محددون",
+      "status": "الحالة",
+      "receivers": "المستلمون",
+      "sentAt": "تاريخ الإرسال",
+      "delete": "حذف",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف"
+    },
+    "myTable": {
+      "title": "الإشعار",
+      "type": "النوع",
+      "status": "الحالة",
+      "read": "مقروء",
+      "unread": "غير مقروء",
+      "createdAt": "تاريخ الاستلام",
+      "markAsRead": "تحديد كمقروء",
+      "delete": "حذف",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف"
+    },
+    "options": {
+      "senderRole": {
+        "system": "النظام",
+        "staff": "الموظفون",
+        "supplier": "مورد",
+        "warehouse": "مستودع",
+        "pharmacy": "صيدلية"
+      },
+      "broadcastTo": {
+        "suppliers": "الموردون",
+        "warehouses": "المستودعات",
+        "pharmacies": "الصيدليات",
+        "staff": "الموظفون",
+        "all": "الجميع"
+      },
+      "status": {
+        "pending": "قيد الانتظار",
+        "sent": "تم الإرسال",
+        "failed": "فشل"
+      }
+    },
+    "deleteDialog": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد أنك تريد حذف الإشعار \"{name}\"؟",
+      "cancel": "إلغاء",
+      "confirm": "حذف",
+      "deleting": "جاري الحذف..."
+    },
+    "delete": {
+      "success": "تم حذف الإشعار بنجاح.",
+      "error": "تعذر حذف الإشعار."
+    },
+    "markRead": {
+      "success": "تم تحديد الإشعار كمقروء.",
+      "error": "تعذر تحديد الإشعار كمقروء."
+    },
+    "markAllRead": {
+      "label": "تحديد الكل كمقروء",
+      "pending": "جاري التحديد...",
+      "success": "تم تحديد جميع الإشعارات كمقروءة.",
+      "error": "تعذر تحديد الإشعارات كمقروءة."
+    },
+    "details": {
+      "title": "تفاصيل الإشعار",
+      "description": "عرض المحتوى الكامل لهذا الإشعار.",
+      "back": "رجوع",
+      "error": "فشل تحميل تفاصيل الإشعار.",
+      "markAsRead": "تحديد كمقروء",
+      "delete": "حذف",
+      "read": "مقروء",
+      "unread": "غير مقروء",
+      "body": "الرسالة",
+      "data": "بيانات إضافية",
+      "createdAt": "تاريخ الاستلام",
+      "readAt": "تاريخ القراءة"
+    }
+  },
+  "Orders": {
+    "title": "الطلبات",
+    "description": "عرض وإدارة الطلبات المقدّمة على المنصة.",
+    "loadError": "فشل تحميل الطلبات.",
+    "statusValue": "الحالة {value}",
+    "deleteDialog": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد من حذف الطلب \"{name}\"؟",
+      "cancel": "إلغاء",
+      "confirm": "حذف",
+      "deleting": "جارٍ الحذف..."
+    },
+    "delete": {
+      "success": "تم حذف الطلب بنجاح.",
+      "error": "تعذّر حذف الطلب."
+    },
+    "update": {
+      "success": "تم تحديث الطلب بنجاح.",
+      "error": "تعذّر تحديث الطلب."
+    },
+    "updateDialog": {
+      "title": "تحديث الطلب",
+      "description": "تحديث حالة أو ملاحظات الطلب {name}.",
+      "status": "الحالة الجديدة",
+      "keepStatus": "الإبقاء على الحالة الحالية",
+      "statusHint": "معنى كل قيمة للحالة غير موثّق في واجهة البرمجة.",
+      "notes": "ملاحظات",
+      "cancel": "إلغاء",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ..."
+    },
+    "Search Order": "ابحث في الطلبات",
+    "Add Order": "إضافة طلب",
+    "All Status": "كل الحالات",
+    "columns": {
+      "id": "المعرّف",
+      "code": "الطلب",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "placedBy": "مقدّم الطلب",
+      "total": "الإجمالي",
+      "status": "الحالة",
+      "createdAt": "تاريخ الطلب",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "show order": {
+      "Order Details": "تفاصيل الطلب",
+      "View complete information about this order": "عرض المعلومات الكاملة لهذا الطلب",
+      "Back": "رجوع",
+      "Update": "تحديث",
+      "Delete": "حذف",
+      "Failed to load order information": "فشل تحميل معلومات الطلب.",
+      "Order Code": "رمز الطلب",
+      "Buyer": "المشتري",
+      "Seller": "البائع",
+      "Placed By": "مقدّم الطلب",
+      "Not provided": "غير متوفر",
+      "Delivery": "التوصيل",
+      "Country": "الدولة",
+      "Latitude": "خط العرض",
+      "Longitude": "خط الطول",
+      "No delivery information available": "لا توجد معلومات توصيل.",
+      "Ordered Products": "المنتجات المطلوبة",
+      "Product": "المنتج",
+      "Quantity": "الكمية",
+      "Unit Price": "سعر الوحدة",
+      "Subtotal": "المجموع الفرعي",
+      "Notes": "ملاحظات",
+      "This order has no items": "لا توجد عناصر في هذا الطلب.",
+      "Total": "الإجمالي",
+      "Order Notes": "ملاحظات الطلب",
+      "No notes available": "لا توجد ملاحظات.",
+      "Additional Information": "معلومات إضافية",
+      "Created At": "تاريخ الإنشاء",
+      "Last Updated": "آخر تحديث"
+    },
+    "create": {
+      "title": "إنشاء طلب",
+      "description": "تقديم طلب جديد نيابةً عن مستخدم.",
+      "orderInformation": "معلومات الطلب",
+      "placedBy": "مقدّم الطلب (معرّف المستخدم)",
+      "sellerType": "نوع البائع",
+      "supplier": "مورّد",
+      "warehouse": "مستودع",
+      "sellerId": "معرّف البائع",
+      "notes": "ملاحظات",
+      "delivery": "التوصيل",
+      "country": "الدولة",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول",
+      "items": "العناصر",
+      "addItem": "إضافة عنصر",
+      "removeItem": "إزالة العنصر",
+      "inventoryId": "معرّف المخزون",
+      "quantity": "الكمية",
+      "itemNotes": "ملاحظات العنصر",
+      "cancel": "إلغاء",
+      "submit": "إنشاء الطلب",
+      "creating": "جارٍ الإنشاء...",
+      "success": "تم إنشاء الطلب بنجاح.",
+      "error": "تعذّر إنشاء الطلب.",
+      "selectPlacedBy": "اختر الموظف",
+      "selectSeller": "اختر البائع",
+      "lookupError": "فشل تحميل القائمة.",
+      "inventoryHint": "لا توفّر واجهة البرمجة نقطة لعرض سجلات المخزون، لذا يجب إدخال معرّف المخزون لكل عنصر يدويًا."
+    }
+  },
+  "Establishments": {
+    "title": "المنشآت",
+    "description": "إدارة الصيدليات والمستودعات والموردين.",
+    "loadError": "فشل تحميل المنشآت.",
+    "statusValue": "الحالة {value}",
+    "Search Establishment": "ابحث في المنشآت",
+    "All Types": "كل الأنواع",
+    "All Status": "كل الحالات",
+    "types": {
+      "pharmacy": "صيدلية",
+      "warehouse": "مستودع",
+      "supplier": "مورّد"
+    },
+    "columns": {
+      "id": "المعرّف",
+      "name": "المنشأة",
+      "type": "النوع",
+      "admin": "المسؤول",
+      "email": "البريد الإلكتروني",
+      "license": "الترخيص",
+      "governorate": "المحافظة",
+      "accountStatus": "حالة الحساب",
+      "status": "الحالة",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد الصف",
+      "edit": "تعديل",
+      "review": "مراجعة",
+      "delete": "حذف"
+    },
+    "deleteDialog": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد من حذف \"{name}\"؟",
+      "cancel": "إلغاء",
+      "confirm": "حذف",
+      "deleting": "جارٍ الحذف..."
+    },
+    "delete": {
+      "success": "تم حذف المنشأة بنجاح.",
+      "error": "تعذّر حذف المنشأة."
+    },
+    "update": {
+      "success": "تم تحديث المنشأة بنجاح.",
+      "error": "تعذّر تحديث المنشأة."
+    },
+    "review": {
+      "success": "تم حفظ المراجعة بنجاح.",
+      "error": "تعذّر حفظ المراجعة."
+    },
+    "editDialog": {
+      "title": "تعديل المنشأة",
+      "description": "تحديث معلومات {name}.",
+      "name": "الاسم",
+      "license": "رقم الترخيص",
+      "governorate": "المحافظة",
+      "selectGovernorate": "اختر المحافظة",
+      "expiry": "تاريخ انتهاء الترخيص",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول",
+      "lookupError": "فشل تحميل المحافظات.",
+      "cancel": "إلغاء",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ..."
+    },
+    "reviewDialog": {
+      "title": "مراجعة المنشأة",
+      "description": "تحديد حالة المراجعة لـ {name}.",
+      "status": "حالة المراجعة",
+      "selectStatus": "اختر الحالة",
+      "statusHint": "معنى كل قيمة للحالة غير موثّق في واجهة البرمجة.",
+      "reason": "سبب الرفض (اختياري)",
+      "cancel": "إلغاء",
+      "submit": "إرسال المراجعة",
+      "saving": "جارٍ الحفظ..."
+    },
+    "show": {
+      "Establishment Details": "تفاصيل المنشأة",
+      "View complete information about this establishment": "عرض المعلومات الكاملة لهذه المنشأة",
+      "Failed to load establishment information": "فشل تحميل معلومات المنشأة.",
+      "Back": "رجوع",
+      "Update": "تحديث",
+      "Review": "مراجعة",
+      "Delete": "حذف",
+      "Not provided": "غير متوفر",
+      "License Number": "رقم الترخيص",
+      "License Expiry": "انتهاء الترخيص",
+      "Governorate": "المحافظة",
+      "Coordinates": "الإحداثيات",
+      "Administrator": "المسؤول",
+      "Name": "الاسم",
+      "Email": "البريد الإلكتروني",
+      "Account Status": "حالة الحساب",
+      "Reject Reason": "سبب الرفض",
+      "Additional Information": "معلومات إضافية",
+      "Created At": "تاريخ الإنشاء",
+      "Last Updated": "آخر تحديث",
+      "Reviewed At": "تاريخ المراجعة"
+    }
+  },
+  "DataTable": {
+    "noResults": "لا توجد نتائج.",
+    "columns": "الأعمدة",
+    "toggleColumns": "إظهار/إخفاء الأعمدة",
+    "sort": "ترتيب",
+    "totalRows": "إجمالي الصفوف: {count}",
+    "selectedRows": "تم تحديد {selected} من {total} صف",
+    "rowsPerPage": "عدد الصفوف في الصفحة",
+    "pageOf": "صفحة {page} من {pages}",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "clearSearch": "مسح البحث",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "exportCsv": "تصدير CSV"
+  },
+  "Errors": {
+    "tryAgain": "حاول مرة أخرى",
+    "goBack": "رجوع",
+    "errorOccurred": "حدث خطأ",
+    "somethingWrong": "حدث خطأ ما!",
+    "couldNotComplete": "لم نتمكن من إكمال طلبك. يرجى المحاولة مرة أخرى.",
+    "contactSupport": "إذا استمرت المشكلة، يرجى التواصل مع الدعم."
+  },
+  "Loading": {
+    "label": "جارٍ التحميل",
+    "title": "جارٍ تحميل مساحة العمل",
+    "description": "يرجى الانتظار بينما نجهز كل شيء لك."
+  },
+  "roles": {
+    "Roles": "الأدوار",
+    "Manage roles and their permissions": "إدارة الأدوار وصلاحياتها",
+    "Search roles": "ابحث في الأدوار",
+    "Rows per page": "عدد الصفوف في الصفحة",
+    "createRole": "إنشاء دور",
+    "admin": "مدير",
+    "standard": "عادي",
+    "permissionsCount": "{count} صلاحية",
+    "selectAll": "تحديد الكل",
+    "selectRow": "تحديد الصف",
+    "edit": "تعديل {name}",
+    "delete": "حذف {name}",
+    "confirmDelete": "هل تريد حذف الدور \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+    "loadError": "فشل تحميل الأدوار.",
+    "noResults": "لم يتم العثور على أدوار.",
+    "columns": {
+      "id": "المعرّف",
+      "name": "اسم الدور",
+      "organization": "المؤسسة",
+      "organizationId": "المعرّف: {id}",
+      "type": "النوع",
+      "permissions": "الصلاحيات",
+      "createdAt": "تاريخ الإنشاء"
+    },
+    "filters": {
+      "type": "تصفية حسب نوع الدور",
+      "allTypes": "جميع أنواع الأدوار",
+      "organization": "تصفية حسب المؤسسة",
+      "allOrganizations": "جميع المؤسسات"
+    },
+    "show": {
+      "roleId": "معرّف الدور",
+      "roleName": "اسم الدور",
+      "organizationType": "نوع المؤسسة",
+      "organizationId": "معرّف المؤسسة",
+      "breadcrumb": "إدارة الأدوار / التفاصيل",
+      "title": "تفاصيل الدور",
+      "description": "عرض معلومات الدور والصلاحيات الممنوحة له.",
+      "back": "العودة إلى الأدوار",
+      "organizationNumber": "المؤسسة رقم {id}",
+      "administrator": "مدير",
+      "regularRole": "دور عادي",
+      "roleInformation": "معلومات الدور",
+      "roleInformationDescription": "معلومات عامة عن هذا الدور.",
+      "systemAdministrator": "مدير النظام",
+      "adminStatus": "حالة صلاحيات المدير",
+      "enabled": "مفعّل",
+      "disabled": "معطّل",
+      "assignedPermissions": "الصلاحيات الممنوحة",
+      "assignedPermissionsDescription": "الصلاحيات الممنوحة لهذا الدور.",
+      "permissionsCount": "{count} صلاحية",
+      "noPermissions": "لا توجد صلاحيات ممنوحة",
+      "noPermissionsDescription": "ليس لهذا الدور أي صلاحيات حالياً.",
+      "assigned": "ممنوحة",
+      "permissionId": "معرّف الصلاحية",
+      "pivotRoleId": "معرّف الدور (pivot)",
+      "pivotPermissionId": "معرّف الصلاحية (pivot)",
+      "created": "أُنشئت",
+      "updated": "حُدّثت",
+      "recordInformation": "معلومات السجل",
+      "recordDescription": "تواريخ الإنشاء وآخر تحديث.",
+      "createdAt": "تاريخ الإنشاء",
+      "updatedAt": "تاريخ التحديث"
+    },
+    "invalidId": "معرّف الدور غير صالح.",
+    "loadOneFailed": "تعذر تحميل بيانات الدور."
+  },
+  "Staff": {
+    "title": "الموظفون",
+    "description": "إدارة الموظفين لديك.",
+    "count": "{count} موظف",
+    "searchPlaceholder": "ابحث بالاسم أو البريد أو الهاتف...",
+    "add": "إضافة موظف",
+    "noResults": "لم يتم العثور على موظفين.",
+    "selectAll": "تحديد كل الموظفين في هذه الصفحة",
+    "selectRow": "تحديد {name}",
+    "edit": "تعديل {name}",
+    "delete": "حذف {name}",
+    "confirmDelete": "هل تريد حذف الموظف \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+    "loadFailed": "فشل تحميل الموظفين.",
+    "loadOneFailed": "فشل تحميل بيانات هذا الموظف.",
+    "invalidId": "معرّف الموظف في هذا الرابط غير صالح.",
+    "updateFailed": "فشل التحديث. يرجى المحاولة مرة أخرى.",
+    "createFailed": "فشل إنشاء الموظف.",
+    "checkFields": "يرجى التحقق من حقول النموذج.",
+    "createTitle": "إضافة موظف",
+    "createDescription": "أدخل بيانات الموظف الجديد.",
+    "editTitle": "تعديل الموظف",
+    "editDescription": "حدّث بيانات الموظف أدناه.",
+    "columns": {
+      "id": "المعرّف",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "status": "الحالة"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "filters": {
+      "status": "تصفية حسب الحالة",
+      "allStatus": "كل الحالات",
+      "phone": "تصفية حسب الهاتف",
+      "anyPhone": "أي هاتف",
+      "withPhone": "لديه هاتف",
+      "withoutPhone": "بدون هاتف"
+    },
+    "form": {
+      "name": "اسم الموظف",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "cancel": "إلغاء",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…",
+      "create": "إنشاء موظف",
+      "creating": "جارٍ الإنشاء..."
+    },
+    "validation": {
+      "nameMin": "يجب أن يتكون الاسم من حرفين على الأقل",
+      "emailInvalid": "البريد الإلكتروني غير صالح",
+      "passwordMin": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل"
+    }
+  },
+  "CategoryDialogs": {
+    "failedToCreateCategoryPleaseTry": "فشل إنشاء التصنيف. يرجى المحاولة مرة أخرى.",
+    "categoryCreatedSuccessfully": "تم إنشاء التصنيف بنجاح.",
+    "createCategory": "إنشاء تصنيف",
+    "categoryImage": "صورة التصنيف",
+    "categoryName": "اسم التصنيف",
+    "creating": "جارٍ الإنشاء...",
+    "create": "إنشاء",
+    "leaveEmptyToKeepTheExisting": "اتركه فارغاً للإبقاء على الصورة الحالية.",
+    "updateCategory": "تحديث التصنيف",
+    "updating": "جارٍ التحديث...",
+    "update": "تحديث",
+    "failedToLoadCategoryDetails": "فشل تحميل تفاصيل التصنيف.",
+    "invalidCategoryId": "معرّف التصنيف غير صالح.",
+    "updated": "تم تحديث التصنيف بنجاح.",
+    "updateFailed": "فشل تحديث التصنيف. يرجى المحاولة مرة أخرى."
+  },
+  "ManufacturerDialog": {
+    "enterManufacturerName": "أدخل اسم المصنّع",
+    "createManufacturer": "إنشاء مصنّع",
+    "manufacturerImage": "صورة المصنّع",
+    "manufacturerName": "اسم المصنّع",
+    "addManufacturer": "إضافة مصنّع",
+    "enterCountry": "أدخل الدولة",
+    "creating": "جارٍ الإنشاء...",
+    "country": "الدولة",
+    "created": "تم إنشاء المصنّع بنجاح.",
+    "createFailed": "فشل إنشاء المصنّع."
+  },
+  "ProductForm": {
+    "addANewPharmaceuticalProductTo": "أضف منتجاً دوائياً جديداً إلى الكتالوج.",
+    "createProduct": "إنشاء منتج",
+    "enterTheBasicDetailsOfThe": "أدخل التفاصيل الأساسية للمنتج.",
+    "basicInformation": "المعلومات الأساسية",
+    "specifyTheCompositionAndDosage": "حدد التركيب والجرعة.",
+    "pharmaceuticalDetails": "التفاصيل الدوائية",
+    "uploadImagesAndChooseThePrimary": "ارفع الصور واختر الصورة الأساسية.",
+    "pleaseUploadAtLeastOneProduct": "يرجى رفع صورة واحدة على الأقل للمنتج.",
+    "controlWhetherThisProductIsActive": "حدد ما إذا كان هذا المنتج نشطاً.",
+    "selectOneOrMultipleImages": "اختر صورة واحدة أو أكثر",
+    "productCreatedSuccessfully": "تم إنشاء المنتج بنجاح.",
+    "enterProductDescription": "أدخل وصف المنتج...",
+    "clickToUploadImages": "اضغط لرفع الصور",
+    "enterScientificName": "أدخل الاسم العلمي",
+    "uploadProductImages": "رفع صور المنتج",
+    "selectManufacturer": "اختر المصنّع",
+    "enterProductName": "أدخل اسم المنتج",
+    "scientificName": "الاسم العلمي *",
+    "enterDosageForm": "أدخل الشكل الدوائي",
+    "enterBrandName": "أدخل الاسم التجاري",
+    "selectCategory": "اختر التصنيف",
+    "uploadedImages": "الصور المرفوعة",
+    "productName": "اسم المنتج *",
+    "manufacturer": "المصنّع *",
+    "enterCompound": "أدخل التركيبة",
+    "productImages": "صور المنتج",
+    "setAsPrimary": "تعيين كأساسية",
+    "productStatus": "حالة المنتج",
+    "dosageForm": "الشكل الدوائي *",
+    "browseImages": "استعراض الصور",
+    "removeImage": "إزالة الصورة",
+    "eG500Mg": "مثال: 500 ملغ",
+    "description": "الوصف",
+    "creating": "جارٍ الإنشاء...",
+    "brandName": "الاسم التجاري",
+    "category": "التصنيف *",
+    "compound": "التركيبة *",
+    "dosage": "الجرعة *",
+    "cancel": "إلغاء",
+    "lookupError": "تعذر تحميل التصنيفات والمصنّعين. أعد تحميل الصفحة أو سجّل الدخول مرة أخرى.",
+    "creationFailed": "فشل إنشاء المنتج."
+  },
+  "ProductUpdateForm": {
+    "manageCategoryManufacturerAndDosageInformation": "أدر معلومات التصنيف والمصنّع والجرعة.",
+    "updateProductInformationAndManageIts": "حدّث معلومات المنتج وأدر تفاصيله.",
+    "editTheMainProductInformation": "عدّل معلومات المنتج الأساسية.",
+    "enableOrDisableThisProduct": "فعّل هذا المنتج أو عطّله.",
+    "editTheProductDescription": "عدّل وصف المنتج.",
+    "writeProductDescription": "اكتب وصف المنتج...",
+    "productClassification": "تصنيف المنتج",
+    "selectManufacturer": "اختر المصنّع",
+    "basicInformation": "المعلومات الأساسية",
+    "scientificName": "الاسم العلمي",
+    "selectCategory": "اختر التصنيف",
+    "productStatus": "حالة المنتج",
+    "updateProduct": "تحديث المنتج",
+    "resetChanges": "إعادة التغييرات",
+    "editProduct": "تعديل المنتج",
+    "productName": "اسم المنتج",
+    "manufacturer": "المصنّع",
+    "dosageForm": "الشكل الدوائي",
+    "description": "الوصف",
+    "updating": "جارٍ التحديث...",
+    "brandName": "الاسم التجاري",
+    "compound": "التركيبة",
+    "category": "التصنيف",
+    "dosage": "الجرعة"
+  },
+  "Shell": {
+    "PharmaLink":"حلقة وصل القطاع الصيدلاني",
+    "lightMode": "الوضع الفاتح",
+    "darkMode": "الوضع الداكن",
+    "preferences": "التفضيلات",
+    "language": "اللغة",
+    "enterprise": "مؤسسة",
+    "unableToLoadUser": "تعذر تحميل المستخدم",
+    "loadingUser": "جارٍ تحميل المستخدم...",
+    "loggingOut": "جارٍ تسجيل الخروج...",
+    "logOut": "تسجيل الخروج",
+    "checkingAuth": "جارٍ التحقق من تسجيل الدخول...",
+    "logoutDialogTitle": "تسجيل الخروج؟",
+    "logoutDialogDescription": "هل أنت متأكد أنك تريد تسجيل الخروج من حسابك على هذا الجهاز؟"
+  },
+  "Meta": {
+    "title": "لوحة التحكم",
+    "description": "لوحة تحكم إدارة المنصة"
+  },
+  "ProductsPage": {
+    "loading": "جارٍ تحميل المنتجات...",
+    "loadFailed": "فشل تحميل المنتجات.",
+    "updated": "تم تعديل المنتج بنجاح.",
+    "updateFailed": "فشل تعديل المنتج. حاول مرة أخرى."
+  },
+  "ConfirmDelete": {
+    "title": "تأكيد الحذف",
+    "description": "هل أنت متأكد من حذف \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+    "cancel": "إلغاء",
+    "confirm": "حذف",
+    "deleting": "جارٍ الحذف..."
+  },
+  "Toasts": {
+    "productCreated": "تم إنشاء المنتج بنجاح.",
+    "productCreateFailed": "فشل إنشاء المنتج.",
+    "productUpdated": "تم تحديث المنتج بنجاح.",
+    "productUpdateFailed": "فشل تحديث المنتج.",
+    "productDeleted": "تم حذف المنتج بنجاح.",
+    "productDeleteFailed": "فشل حذف المنتج.",
+    "roleCreated": "تم إنشاء الدور بنجاح.",
+    "roleCreateFailed": "فشل إنشاء الدور.",
+    "roleUpdated": "تم تحديث الدور بنجاح.",
+    "roleUpdateFailed": "فشل تحديث الدور.",
+    "roleDeleted": "تم حذف الدور بنجاح.",
+    "roleDeleteFailed": "فشل حذف الدور.",
+    "staffCreated": "تم إنشاء الموظف بنجاح.",
+    "staffCreateFailed": "فشل إنشاء الموظف.",
+    "staffUpdated": "تم تحديث الموظف بنجاح.",
+    "staffUpdateFailed": "فشل تحديث الموظف.",
+    "staffDeleted": "تم حذف الموظف بنجاح.",
+    "staffDeleteFailed": "فشل حذف الموظف."
+  },
+  "Gallery": {
+    "zoom": "تكبير الصورة",
+    "showImage": "عرض الصورة {number}"
   }
 }

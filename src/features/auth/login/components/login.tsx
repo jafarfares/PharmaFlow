@@ -6,12 +6,14 @@ import ButtonForm from "@/features/auth/login/components/button-form";
 import { useLogin } from "../hook/useLogin";
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import Logo from "@/features/auth/login/components/logo";
 import { LoginSchema } from "@/features/auth/login/Schema/login.schema";
 import { toast } from "@/components/ui/toast";
 
 export default function LoginForm() {
+  const t = useTranslations("Login");
   const { mutate, isPending } = useLogin();
 
   const router = useRouter();
@@ -32,7 +34,7 @@ export default function LoginForm() {
     if (!result.success) {
       toast.add({
         type: "error",
-        description: result.error.issues[0].message,
+        description: t(`validation.${result.error.issues[0].message}`),
         priority: "high",
       });
 

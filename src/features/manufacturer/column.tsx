@@ -3,10 +3,11 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { Pencil, Trash2 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
+import { dataTableFeatures } from "@/components/shared/data-table/data-table-features";
 import { Button } from "@/components/ui/button";
 import type { Manufacturer } from "@/features/manufacturer/types/get-all-manufacturer";
 import { Checkbox } from "@/components/ui/checkbox";
+import ToneBadge from "@/components/shared/tone-badge";
 import Link from "next/link";
 interface ManufacturerColumnsProps {
   onEdit: (manufacturer: Manufacturer) => void;
@@ -16,10 +17,9 @@ interface ManufacturerColumnsProps {
 export default function useManufacturerColumns({
   onEdit,
   onDelete,
-}: ManufacturerColumnsProps): ColumnDef<Manufacturer>[] {
+}: ManufacturerColumnsProps): ColumnDef<typeof dataTableFeatures, Manufacturer>[] {
   const t = useTranslations("Manufacturer.table");
   const locale = useLocale();
-  const router = useRouter();
 
   return [
     {
@@ -28,21 +28,20 @@ export default function useManufacturerColumns({
         <Checkbox
           checked={
             table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
+            (table.getIsSomePageRowsSelected() &&
+              !table.getIsAllPageRowsSelected())
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
+          aria-label={t("selectAll")}
         />
       ),
       cell: ({ row }) => (
         <Checkbox
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
+          aria-label={t("selectRow")}
         />
       ),
-      enableSorting: false,
-      enableHiding: false,
     },
     {
       accessorKey: "name",
@@ -59,6 +58,9 @@ export default function useManufacturerColumns({
     {
       accessorKey: "country",
       header: t("country"),
+      cell: ({ row }) => (
+        <ToneBadge tone="info">{row.original.country}</ToneBadge>
+      ),
     },
     {
       accessorKey: "created_at",

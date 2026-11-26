@@ -5,7 +5,10 @@ type ApiError = {
   detail?: string;
 };
 
-export default function getLoginErrorMessage(error: unknown): string {
+export default function getLoginErrorMessage(
+  error: unknown,
+  t: (key: string) => string,
+): string {
   if (axios.isAxiosError<ApiError>(error)) {
     const status = error.response?.status;
     const serverMessage =
@@ -17,27 +20,27 @@ export default function getLoginErrorMessage(error: unknown): string {
     switch (status) {
       case 400:
       case 401:
-        return "Email or password is incorrect.";
+        return t("errors.invalidCredentials");
 
       case 403:
-        return "You are not authorized to access this account.";
+        return t("errors.forbidden");
 
       case 404:
-        return "Account not found.";
+        return t("errors.notFound");
 
       case 500:
       case 502:
       case 503:
-        return "Server error. Please try again later.";
+        return t("errors.server");
 
       default:
         if (!error.response) {
-          return "Unable to connect to the server.";
+          return t("errors.network");
         }
 
-        return "Something went wrong. Please try again.";
+        return t("errors.generic");
     }
   }
 
-  return "An unexpected error occurred.";
+  return t("errors.unexpected");
 }

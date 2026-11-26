@@ -1,5 +1,6 @@
-
 "use client";
+
+import { useTranslations } from "next-intl";
 
 import { useEffect, useState } from "react";
 import {
@@ -30,6 +31,7 @@ export default function UpdateCategoryDialog({
   onOpenChange,
   category,
 }: UpdateCategoryDialogProps) {
+  const t = useTranslations("CategoryDialogs");
   const [name, setName] = useState("");
   const [file, setFile] = useState<File | null>(null);
 
@@ -75,13 +77,13 @@ export default function UpdateCategoryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Update Category</DialogTitle>
+          <DialogTitle>{t("updateCategory")}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="update-category-name">
-              Category Name
+              {t("categoryName")}
             </label>
 
             <Input
@@ -94,7 +96,7 @@ export default function UpdateCategoryDialog({
 
           <div className="space-y-2">
             <label htmlFor="update-category-image">
-              Category Image
+              {t("categoryImage")}
             </label>
 
             <Input
@@ -107,7 +109,7 @@ export default function UpdateCategoryDialog({
             />
 
             <p className="text-sm text-muted-foreground">
-              Leave empty to keep the existing image.
+              {t("leaveEmptyToKeepTheExisting")}
             </p>
           </div>
 
@@ -115,7 +117,7 @@ export default function UpdateCategoryDialog({
             type="submit"
             disabled={isPending || !name.trim() || !category}
           >
-            {isPending ? "Updating..." : "Update"}
+            {isPending ? t("updating") : t("update")}
           </Button>
         </form>
       </DialogContent>

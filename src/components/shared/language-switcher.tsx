@@ -1,10 +1,11 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 
 export default function LanguageSwitcher() {
+  const t = useTranslations("Shell");
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function LanguageSwitcher() {
   return (
     <div className="space-y-2">
             <p className="text-sm text-muted-foreground">
-              Language
+              {t("language")}
             </p>
 
             <div className="grid grid-cols-2 gap-2">

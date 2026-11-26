@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/components/shared/language-switcher"
 import { Button } from "@/components/ui/button";
 import {ModeToggle} from "@/layout/Navbar/components/Modebutton"
@@ -11,6 +14,7 @@ import {
 import { Settings2 } from "lucide-react";
 
 export default function Preferences() {
+  const t = useTranslations("Shell");
   // const { theme } = useTheme();
   
   return (
@@ -26,7 +30,7 @@ export default function Preferences() {
       <PopoverContent align="end" className="w-64 p-4">
         <div className="space-y-4">
 
-          <h3 className="font-semibold">Preferences</h3>
+          <h3 className="font-semibold">{t("preferences")}</h3>
 
           {/* Language */}
           <LanguageSwitcher/>

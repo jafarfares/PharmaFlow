@@ -1,11 +1,13 @@
+import { useTranslations } from "next-intl";
 export default function HeadBasicInformation(){
+  const t = useTranslations("ProductForm");
     return(
         <div>
           <h2 className="text-lg font-semibold">
-            Basic Information
+            {t("basicInformation")}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Enter the basic details of the product.
+            {t("enterTheBasicDetailsOfThe")}
           </p>
         </div>
     )

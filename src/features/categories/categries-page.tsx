@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocale } from "next-intl";
 import DataTable from "@/components/shared/data-table/data-table";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,8 @@ import { useTranslations } from "next-intl";
 
 export default function Categories() {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [search, setSearch] = useState("");
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(
     null,
   );
@@ -36,7 +38,16 @@ export default function Categories() {
 
   const { mutate: deleteCategory, isPending: isDeleting } =
     useDeleteCategories();
-  const { data, isLoading, isError } = useGetCategories(page);
+  const { data, isLoading, isError } = useGetCategories(page, pageSize);
+
+  const rows = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    const all = data?.data ?? [];
+
+    return query
+      ? all.filter((category) => category.name.toLowerCase().includes(query))
+      : all;
+  }, [data, search]);
 
   const [updateOpen, setUpdateOpen] = useState(false);
 
@@ -89,7 +100,7 @@ export default function Categories() {
   return (
     <div className="space-y-4 p-4">
       <HeaderCategories />
-      <Search />
+      <Search search={search} onSearchChange={setSearch} />
 
       <UpdateCategoryDialog
         open={updateOpen}
@@ -99,12 +110,17 @@ export default function Categories() {
 
       <DataTable
         columns={columns}
-        data={data?.data ?? []}
+        data={rows}
         pagination={{
           currentPage: page,
           lastPage: data?.meta?.last_page ?? 1,
           total: data?.meta?.total ?? 0,
           onPageChange: setPage,
+          pageSize,
+          onPageSizeChange: (size: number) => {
+            setPageSize(size);
+            setPage(1);
+          },
         }}
       />
 

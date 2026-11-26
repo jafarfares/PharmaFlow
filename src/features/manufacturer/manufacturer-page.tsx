@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import HeaderManufacturer from "@/features/manufacturer/components/header/header";
@@ -20,6 +20,8 @@ import DeleteManufacturerDialog from "./components/Dialog/delete-manufacturer";
 
 export default function Manufacturer() {
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [search, setSearch] = useState("");
 
   const [createOpen, setCreateOpen] = useState(false);
 
@@ -29,9 +31,22 @@ export default function Manufacturer() {
   const [manufacturerToEdit, setManufacturerToEdit] =
     useState<ManufacturerType | null>(null);
 
-  const { data, isLoading, isError } = useGetManufacturer(page);
+  const { data, isLoading, isError } = useGetManufacturer(page, pageSize);
 
   const t = useTranslations("Manufacturer");
+
+  const rows = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    const all = data?.data ?? [];
+
+    return query
+      ? all.filter(
+          (manufacturer) =>
+            manufacturer.name.toLowerCase().includes(query) ||
+            manufacturer.country.toLowerCase().includes(query),
+        )
+      : all;
+  }, [data, search]);
 
   const handleEdit = (manufacturer: ManufacturerType) => {
     setManufacturerToEdit(manufacturer);
@@ -50,7 +65,11 @@ export default function Manufacturer() {
     <div className="space-y-4 p-4">
       <HeaderManufacturer />
 
-      <Search onAdd={() => setCreateOpen(true)} />
+      <Search
+        onAdd={() => setCreateOpen(true)}
+        search={search}
+        onSearchChange={setSearch}
+      />
 
       <CreateManufacturerDialog
         open={createOpen}
@@ -74,12 +93,17 @@ export default function Manufacturer() {
       ) : (
         <DataTable
           columns={columns}
-          data={data?.data ?? []}
+          data={rows}
           pagination={{
             currentPage: page,
             lastPage: data?.meta?.last_page ?? 1,
             total: data?.meta?.total ?? 0,
             onPageChange: setPage,
+          pageSize,
+          onPageSizeChange: (size: number) => {
+            setPageSize(size);
+            setPage(1);
+          },
           }}
         />
       )}

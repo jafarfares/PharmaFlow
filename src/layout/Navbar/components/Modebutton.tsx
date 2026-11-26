@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl";
+
 import * as React from "react"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
@@ -7,6 +9,7 @@ import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 
 export function ModeToggle() {
+  const t = useTranslations("Shell");
  
   const { theme, setTheme } = useTheme();
 
@@ -25,7 +28,7 @@ export function ModeToggle() {
                 <Moon className="mr-2 size-4" />
               )}
 
-              {theme === "dark" ? "Light Mode" : "Dark Mode"}
+              {theme === "dark" ? t("lightMode") : t("darkMode")}
             </Button>
           </div>
   )

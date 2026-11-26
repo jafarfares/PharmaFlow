@@ -1,7 +1,8 @@
 
 "use client";
 
-import { AlertTriangle} from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import Action from "./Action";
 type StaffErrorProps = {
@@ -9,6 +10,8 @@ type StaffErrorProps = {
 };
 
 function Error({ message }: StaffErrorProps) {
+  const t = useTranslations("Errors");
+
   return (
     <main
       className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-background p-6"
@@ -24,15 +27,15 @@ function Error({ message }: StaffErrorProps) {
 
         {/* Error Content */}
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-destructive">
-          Error Occurred
+          {t("errorOccurred")}
         </p>
 
         <h1 className="mb-3 text-3xl font-bold tracking-tight">
-          Something went wrong!
+          {t("somethingWrong")}
         </h1>
 
         <p className="mx-auto mb-8 max-w-md text-sm leading-7 text-muted-foreground">
-          We couldnt complete your request. Please try again.
+          {t("couldNotComplete")}
         </p>
 
         {/* Error Message */}
@@ -44,7 +47,7 @@ function Error({ message }: StaffErrorProps) {
         <Action />
 
         <p className="mt-10 text-xs text-muted-foreground">
-          If the problem persists, please contact support.
+          {t("contactSupport")}
         </p>
       </div>
     </main>

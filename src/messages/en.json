@@ -16,10 +16,13 @@
     "governorates": "governorates",
     "team": "team",
     "staff": "staff",
-    "roles": "roles"
+    "roles": "roles",
+    "my": "My Notifications"
   },
   "Home": {
-    "hello": "hello"
+    "hello": "hello",
+    "title": "Home",
+    "subtitle": "Quick access to every section of the platform."
   },
   "Common": {
     "welcome": "Welcome",
@@ -41,7 +44,9 @@
     "governorates": "governorates",
     "team": "team",
     "staff": "staff",
-    "roles": "roles"
+    "roles": "roles",
+    "platform": "Platform",
+    "toggle": "Toggle"
   },
   "Login": {
     "Sign in to your account to continue": "Sign in to your account to continue",
@@ -51,13 +56,93 @@
     "Enter your password": "Enter your password",
     "Login": "Login",
     "The selected email is invalid": "The selected email is invalid",
-    "Logging in": "Logging in"
+    "Logging in": "Logging in",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "loggedIn": "Logged in successfully.",
+    "loggedOut": "You have been logged out on this device.",
+    "logoutFailed": "Logout failed",
+    "errors": {
+      "invalidCredentials": "Email or password is incorrect.",
+      "forbidden": "You are not authorized to access this account.",
+      "notFound": "Account not found.",
+      "server": "Server error. Please try again later.",
+      "network": "Unable to connect to the server.",
+      "generic": "Something went wrong. Please try again.",
+      "unexpected": "An unexpected error occurred."
+    },
+    "validation": {
+      "emailInvalid": "Invalid email address",
+      "passwordRequired": "Password is required"
+    }
   },
   "roles": {
     "Roles": "Roles",
     "Manage roles and their permissions": "Manage roles and their permissions",
     "Search roles": "Search roles",
-    "Rows per page": "Rows per page"
+    "Rows per page": "Rows per page",
+    "createRole": "Create Role",
+    "admin": "Admin",
+    "standard": "Standard",
+    "permissionsCount": "{count} Permissions",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}",
+    "confirmDelete": "Delete the role \"{name}\"? This cannot be undone.",
+    "loadError": "Failed to load roles.",
+    "noResults": "No roles found.",
+    "columns": {
+      "id": "ID",
+      "name": "Role Name",
+      "organization": "Organization",
+      "organizationId": "ID: {id}",
+      "type": "Type",
+      "permissions": "Permissions",
+      "createdAt": "Created At"
+    },
+    "filters": {
+      "type": "Filter by role type",
+      "allTypes": "All role types",
+      "organization": "Filter by organization",
+      "allOrganizations": "All organizations"
+    },
+    "show": {
+      "roleId": "Role ID",
+      "roleName": "Role Name",
+      "organizationType": "Organization Type",
+      "organizationId": "Organization ID",
+      "breadcrumb": "Roles Management / Details",
+      "title": "Role Details",
+      "description": "View role information and assigned permissions.",
+      "back": "Back to Roles",
+      "organizationNumber": "Organization #{id}",
+      "administrator": "Administrator",
+      "regularRole": "Regular Role",
+      "roleInformation": "Role Information",
+      "roleInformationDescription": "General information about this role.",
+      "systemAdministrator": "System Administrator",
+      "adminStatus": "Administrator access status",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "assignedPermissions": "Assigned Permissions",
+      "assignedPermissionsDescription": "Permissions assigned to this role.",
+      "permissionsCount": "{count} Permissions",
+      "noPermissions": "No permissions assigned",
+      "noPermissionsDescription": "This role currently has no permissions.",
+      "assigned": "Assigned",
+      "permissionId": "Permission ID",
+      "pivotRoleId": "Pivot Role ID",
+      "pivotPermissionId": "Pivot Permission ID",
+      "created": "Created",
+      "updated": "Updated",
+      "recordInformation": "Record Information",
+      "recordDescription": "Creation and last update timestamps.",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At"
+    },
+    "invalidId": "Invalid role ID.",
+    "loadOneFailed": "Could not load the role details."
   },
   "UpdateRole": {
     "breadcrumb": "Role management",
@@ -108,7 +193,11 @@
       "Dosage": "Dosage",
       "Manufacturer": "Manufacturer",
       "Compound": "Compound",
-      "Dosage Form": "Dosage Form"
+      "Dosage Form": "Dosage Form",
+      "loadFailed": "Failed to load product information.",
+      "noScientificName": "No scientific name",
+      "noDescription": "No description available.",
+      "notProvided": "Not provided"
     },
     "columns": {
       "id": "ID",
@@ -160,7 +249,9 @@
       "createdAt": "Created At",
       "actions": "Actions",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
     },
     "deleteDialog": {
       "title": "Confirm deletion",
@@ -205,5 +296,683 @@
       "save": "Save Changes",
       "saving": "Saving..."
     }
+  },
+  "Governorates": {
+    "Governorates": "Governorates",
+    "Manage your governorates": "Manage your governorates",
+    "Failed to load governorates": "Failed to load governorates",
+    "table": {
+      "id": "ID",
+      "name": "Name",
+      "visible": "Visibility",
+      "visibleYes": "Visible",
+      "visibleNo": "Hidden",
+      "createdAt": "Created At",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    },
+    "details": {
+      "title": "Governorate Details",
+      "description": "View governorate information.",
+      "back": "Back",
+      "error": "Failed to load governorate details.",
+      "information": "Basic Information",
+      "informationDescription": "General information about this governorate.",
+      "id": "ID",
+      "name": "Governorate Name",
+      "visible": "Visibility",
+      "visibleYes": "Visible",
+      "visibleNo": "Hidden",
+      "dates": "Date Information",
+      "createdAt": "Created At",
+      "updatedAt": "Last Updated"
+    }
+  },
+  "Slider": {
+    "Slider": "Slider",
+    "Manage your sliders": "Manage your sliders",
+    "Add Slider": "Add Slider",
+    "Failed to load sliders": "Failed to load sliders",
+    "table": {
+      "media": "Media",
+      "title": "Title",
+      "untitled": "Untitled",
+      "mediaType": "Media Type",
+      "targetAudience": "Target Audience",
+      "status": "Status",
+      "active": "Active",
+      "activeYes": "Active",
+      "activeNo": "Inactive",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "edit": "Edit",
+      "delete": "Delete",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    },
+    "options": {
+      "mediaType": {
+        "image": "Image",
+        "video": "Video",
+        "gif": "GIF"
+      },
+      "audience": {
+        "pharmacies": "Pharmacies",
+        "warehouses": "Warehouses",
+        "suppliers": "Suppliers"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      }
+    },
+    "form": {
+      "createTitle": "Add Slider",
+      "createDescription": "Upload a new slider and set when it should be displayed.",
+      "editTitle": "Edit Slider",
+      "editDescription": "Update the slider information.",
+      "title": "Title",
+      "titlePlaceholder": "Enter slider title (optional)",
+      "mediaType": "Media Type",
+      "targetAudience": "Target Audience",
+      "allAudiences": "Not specified",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "media": "Media File",
+      "mediaHint": "Select a new file only if you want to replace the current one.",
+      "selectedFile": "Selected file: {name}",
+      "cancel": "Cancel",
+      "create": "Create Slider",
+      "save": "Save Changes",
+      "saving": "Saving..."
+    },
+    "deleteDialog": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete the slider \"{name}\"?",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "create": {
+      "success": "Slider created successfully.",
+      "error": "Slider could not be created."
+    },
+    "update": {
+      "success": "Slider updated successfully.",
+      "error": "Slider could not be updated."
+    },
+    "delete": {
+      "success": "Slider deleted successfully.",
+      "error": "Slider could not be deleted."
+    },
+    "details": {
+      "title": "Slider Details",
+      "description": "View slider information and media.",
+      "back": "Back",
+      "error": "Failed to load slider details.",
+      "information": "Basic Information",
+      "informationDescription": "General information about this slider.",
+      "sliderTitle": "Title",
+      "requestedBy": "Requested By",
+      "mediaType": "Media Type",
+      "targetAudience": "Target Audience",
+      "status": "Status",
+      "active": "Active",
+      "activeYes": "Active",
+      "activeNo": "Inactive",
+      "rejectReason": "Reject Reason",
+      "media": "Media",
+      "noMedia": "No media available",
+      "dates": "Date Information",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "createdAt": "Created At",
+      "updatedAt": "Last Updated"
+    },
+    "filters": {
+      "active": "Filter by active state",
+      "allActive": "All (active/inactive)",
+      "status": "Filter by status",
+      "allStatus": "All Status"
+    }
+  },
+  "Notifications": {
+    "Notifications": "Notifications",
+    "Manage all notifications": "Manage all notifications",
+    "My Notifications": "My Notifications",
+    "Failed to load notifications": "Failed to load notifications",
+    "unreadSummary": "{count, plural, =0 {You have no unread notifications} one {You have 1 unread notification} other {You have # unread notifications}}",
+    "bellLabelUnread": "{count} unread notifications",
+    "table": {
+      "id": "ID",
+      "title": "Title",
+      "type": "Type",
+      "sender": "Sender",
+      "audience": "Audience",
+      "targeted": "Specific users",
+      "status": "Status",
+      "receivers": "Receivers",
+      "sentAt": "Sent At",
+      "delete": "Delete",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    },
+    "myTable": {
+      "title": "Notification",
+      "type": "Type",
+      "status": "Status",
+      "read": "Read",
+      "unread": "Unread",
+      "createdAt": "Received At",
+      "markAsRead": "Mark as read",
+      "delete": "Delete",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    },
+    "options": {
+      "senderRole": {
+        "system": "System",
+        "staff": "Staff",
+        "supplier": "Supplier",
+        "warehouse": "Warehouse",
+        "pharmacy": "Pharmacy"
+      },
+      "broadcastTo": {
+        "suppliers": "Suppliers",
+        "warehouses": "Warehouses",
+        "pharmacies": "Pharmacies",
+        "staff": "Staff",
+        "all": "Everyone"
+      },
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "failed": "Failed"
+      }
+    },
+    "deleteDialog": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete the notification \"{name}\"?",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "delete": {
+      "success": "Notification deleted successfully.",
+      "error": "Notification could not be deleted."
+    },
+    "markRead": {
+      "success": "Notification marked as read.",
+      "error": "Notification could not be marked as read."
+    },
+    "markAllRead": {
+      "label": "Mark all as read",
+      "pending": "Marking...",
+      "success": "All notifications marked as read.",
+      "error": "Notifications could not be marked as read."
+    },
+    "details": {
+      "title": "Notification Details",
+      "description": "View the full content of this notification.",
+      "back": "Back",
+      "error": "Failed to load notification details.",
+      "markAsRead": "Mark as read",
+      "delete": "Delete",
+      "read": "Read",
+      "unread": "Unread",
+      "body": "Message",
+      "data": "Additional Data",
+      "createdAt": "Received At",
+      "readAt": "Read At"
+    }
+  },
+  "Orders": {
+    "title": "Orders",
+    "description": "View and manage orders placed on the platform.",
+    "loadError": "Failed to load orders.",
+    "statusValue": "Status {value}",
+    "deleteDialog": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete order \"{name}\"?",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "delete": {
+      "success": "Order deleted successfully.",
+      "error": "Order could not be deleted."
+    },
+    "update": {
+      "success": "Order updated successfully.",
+      "error": "Order could not be updated."
+    },
+    "updateDialog": {
+      "title": "Update Order",
+      "description": "Update the status or notes of order {name}.",
+      "status": "New status",
+      "keepStatus": "Keep current status",
+      "statusHint": "The meaning of each status value is not documented by the API.",
+      "notes": "Notes",
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "saving": "Saving..."
+    },
+    "Search Order": "Search orders",
+    "Add Order": "Add Order",
+    "All Status": "All Status",
+    "columns": {
+      "id": "ID",
+      "code": "Order",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "placedBy": "Placed By",
+      "total": "Total",
+      "status": "Status",
+      "createdAt": "Order Date",
+      "selectAll": "Select all",
+      "selectRow": "Select row",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "show order": {
+      "Order Details": "Order Details",
+      "View complete information about this order": "View complete information about this order",
+      "Back": "Back",
+      "Update": "Update",
+      "Delete": "Delete",
+      "Failed to load order information": "Failed to load order information.",
+      "Order Code": "Order Code",
+      "Buyer": "Buyer",
+      "Seller": "Seller",
+      "Placed By": "Placed By",
+      "Not provided": "Not provided",
+      "Delivery": "Delivery",
+      "Country": "Country",
+      "Latitude": "Latitude",
+      "Longitude": "Longitude",
+      "No delivery information available": "No delivery information available.",
+      "Ordered Products": "Ordered Products",
+      "Product": "Product",
+      "Quantity": "Quantity",
+      "Unit Price": "Unit Price",
+      "Subtotal": "Subtotal",
+      "Notes": "Notes",
+      "This order has no items": "This order has no items.",
+      "Total": "Total",
+      "Order Notes": "Order Notes",
+      "No notes available": "No notes available.",
+      "Additional Information": "Additional Information",
+      "Created At": "Created At",
+      "Last Updated": "Last Updated"
+    },
+    "create": {
+      "title": "Create Order",
+      "description": "Place a new order on behalf of a user.",
+      "orderInformation": "Order Information",
+      "placedBy": "Placed by (user ID)",
+      "sellerType": "Seller type",
+      "supplier": "Supplier",
+      "warehouse": "Warehouse",
+      "sellerId": "Seller ID",
+      "notes": "Notes",
+      "delivery": "Delivery",
+      "country": "Country",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "items": "Items",
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "inventoryId": "Inventory ID",
+      "quantity": "Quantity",
+      "itemNotes": "Item notes",
+      "cancel": "Cancel",
+      "submit": "Create Order",
+      "creating": "Creating...",
+      "success": "Order created successfully.",
+      "error": "Order could not be created.",
+      "selectPlacedBy": "Select staff member",
+      "selectSeller": "Select seller",
+      "lookupError": "Failed to load the list.",
+      "inventoryHint": "The API provides no endpoint to list inventory records, so the inventory ID of each item must be entered manually."
+    }
+  },
+  "Establishments": {
+    "title": "Establishments",
+    "description": "Manage pharmacies, warehouses and suppliers.",
+    "loadError": "Failed to load establishments.",
+    "statusValue": "Status {value}",
+    "Search Establishment": "Search establishments",
+    "All Types": "All Types",
+    "All Status": "All Status",
+    "types": {
+      "pharmacy": "Pharmacy",
+      "warehouse": "Warehouse",
+      "supplier": "Supplier"
+    },
+    "columns": {
+      "id": "ID",
+      "name": "Establishment",
+      "type": "Type",
+      "admin": "Administrator",
+      "email": "Email",
+      "license": "License",
+      "governorate": "Governorate",
+      "accountStatus": "Account Status",
+      "status": "Status",
+      "selectAll": "Select all",
+      "selectRow": "Select row",
+      "edit": "Edit",
+      "review": "Review",
+      "delete": "Delete"
+    },
+    "deleteDialog": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete \"{name}\"?",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "delete": {
+      "success": "Establishment deleted successfully.",
+      "error": "Establishment could not be deleted."
+    },
+    "update": {
+      "success": "Establishment updated successfully.",
+      "error": "Establishment could not be updated."
+    },
+    "review": {
+      "success": "Review saved successfully.",
+      "error": "Review could not be saved."
+    },
+    "editDialog": {
+      "title": "Edit Establishment",
+      "description": "Update the information for {name}.",
+      "name": "Name",
+      "license": "License number",
+      "governorate": "Governorate",
+      "selectGovernorate": "Select governorate",
+      "expiry": "License expiry date",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "lookupError": "Failed to load governorates.",
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "saving": "Saving..."
+    },
+    "reviewDialog": {
+      "title": "Review Establishment",
+      "description": "Set the review status for {name}.",
+      "status": "Review status",
+      "selectStatus": "Select status",
+      "statusHint": "The meaning of each status value is not documented by the API.",
+      "reason": "Reject reason (optional)",
+      "cancel": "Cancel",
+      "submit": "Submit Review",
+      "saving": "Saving..."
+    },
+    "show": {
+      "Establishment Details": "Establishment Details",
+      "View complete information about this establishment": "View complete information about this establishment",
+      "Failed to load establishment information": "Failed to load establishment information.",
+      "Back": "Back",
+      "Update": "Update",
+      "Review": "Review",
+      "Delete": "Delete",
+      "Not provided": "Not provided",
+      "License Number": "License Number",
+      "License Expiry": "License Expiry",
+      "Governorate": "Governorate",
+      "Coordinates": "Coordinates",
+      "Administrator": "Administrator",
+      "Name": "Name",
+      "Email": "Email",
+      "Account Status": "Account Status",
+      "Reject Reason": "Reject Reason",
+      "Additional Information": "Additional Information",
+      "Created At": "Created At",
+      "Last Updated": "Last Updated",
+      "Reviewed At": "Reviewed At"
+    }
+  },
+  "DataTable": {
+    "noResults": "No results.",
+    "columns": "Columns",
+    "toggleColumns": "Toggle columns",
+    "sort": "Sort",
+    "totalRows": "{count} total row(s)",
+    "selectedRows": "{selected} of {total} row(s) selected",
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {page} of {pages}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "clearSearch": "Clear search",
+    "resetFilters": "Reset filters",
+    "exportCsv": "Export CSV"
+  },
+  "Errors": {
+    "tryAgain": "Try again",
+    "goBack": "Go back",
+    "errorOccurred": "Error Occurred",
+    "somethingWrong": "Something went wrong!",
+    "couldNotComplete": "We couldn't complete your request. Please try again.",
+    "contactSupport": "If the problem persists, please contact support."
+  },
+  "Loading": {
+    "label": "Loading",
+    "title": "Loading your workspace",
+    "description": "Please wait while we prepare everything for you."
+  },
+  "Staff": {
+    "title": "Staff",
+    "description": "Manage your staff members.",
+    "count": "{count} staff members",
+    "searchPlaceholder": "Search by name, email or phone...",
+    "add": "Add Staff",
+    "noResults": "No staff members found.",
+    "selectAll": "Select all staff on this page",
+    "selectRow": "Select {name}",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}",
+    "confirmDelete": "Delete staff member \"{name}\"? This cannot be undone.",
+    "loadFailed": "Failed to load staff.",
+    "loadOneFailed": "Failed to load this staff member.",
+    "invalidId": "The staff ID in this URL is invalid.",
+    "updateFailed": "The update failed. Please try again.",
+    "createFailed": "Failed to create staff.",
+    "checkFields": "Please check the form fields.",
+    "createTitle": "Add staff member",
+    "createDescription": "Fill in the details of the new staff member.",
+    "editTitle": "Edit staff member",
+    "editDescription": "Update the staff member details below.",
+    "columns": {
+      "id": "ID",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "status": "Filter by status",
+      "allStatus": "All Status",
+      "phone": "Filter by phone",
+      "anyPhone": "Any phone",
+      "withPhone": "With phone",
+      "withoutPhone": "Without phone"
+    },
+    "form": {
+      "name": "Staff name",
+      "email": "Email address",
+      "password": "Password",
+      "phone": "Phone number",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "create": "Create Staff",
+      "creating": "Creating..."
+    },
+    "validation": {
+      "nameMin": "Name must contain at least 2 characters",
+      "emailInvalid": "Invalid email address",
+      "passwordMin": "Password must be at least 6 characters"
+    }
+  },
+  "CategoryDialogs": {
+    "failedToCreateCategoryPleaseTry": "Failed to create category. Please try again.",
+    "categoryCreatedSuccessfully": "Category created successfully.",
+    "createCategory": "Create Category",
+    "categoryImage": "Category Image",
+    "categoryName": "Category Name",
+    "creating": "Creating...",
+    "create": "Create",
+    "leaveEmptyToKeepTheExisting": "Leave empty to keep the existing image.",
+    "updateCategory": "Update Category",
+    "updating": "Updating...",
+    "update": "Update",
+    "failedToLoadCategoryDetails": "Failed to load category details.",
+    "invalidCategoryId": "Invalid category ID.",
+    "updated": "Category updated successfully.",
+    "updateFailed": "Failed to update category. Please try again."
+  },
+  "ManufacturerDialog": {
+    "enterManufacturerName": "Enter manufacturer name",
+    "createManufacturer": "Create Manufacturer",
+    "manufacturerImage": "Manufacturer Image",
+    "manufacturerName": "Manufacturer Name",
+    "addManufacturer": "Add Manufacturer",
+    "enterCountry": "Enter country",
+    "creating": "Creating...",
+    "country": "Country",
+    "created": "Manufacturer created successfully.",
+    "createFailed": "Failed to create manufacturer."
+  },
+  "ProductForm": {
+    "addANewPharmaceuticalProductTo": "Add a new pharmaceutical product to your catalog.",
+    "createProduct": "Create Product",
+    "enterTheBasicDetailsOfThe": "Enter the basic details of the product.",
+    "basicInformation": "Basic Information",
+    "specifyTheCompositionAndDosage": "Specify the composition and dosage.",
+    "pharmaceuticalDetails": "Pharmaceutical Details",
+    "uploadImagesAndChooseThePrimary": "Upload images and choose the primary image.",
+    "pleaseUploadAtLeastOneProduct": "Please upload at least one product image.",
+    "controlWhetherThisProductIsActive": "Control whether this product is active.",
+    "selectOneOrMultipleImages": "Select one or multiple images",
+    "productCreatedSuccessfully": "Product created successfully.",
+    "enterProductDescription": "Enter product description...",
+    "clickToUploadImages": "Click to upload images",
+    "enterScientificName": "Enter scientific name",
+    "uploadProductImages": "Upload product images",
+    "selectManufacturer": "Select manufacturer",
+    "enterProductName": "Enter product name",
+    "scientificName": "Scientific Name *",
+    "enterDosageForm": "Enter dosage form",
+    "enterBrandName": "Enter brand name",
+    "selectCategory": "Select category",
+    "uploadedImages": "Uploaded Images",
+    "productName": "Product Name *",
+    "manufacturer": "Manufacturer *",
+    "enterCompound": "Enter compound",
+    "productImages": "Product Images",
+    "setAsPrimary": "Set as Primary",
+    "productStatus": "Product Status",
+    "dosageForm": "Dosage Form *",
+    "browseImages": "Browse Images",
+    "removeImage": "Remove image",
+    "eG500Mg": "e.g. 500 mg",
+    "description": "Description",
+    "creating": "Creating...",
+    "brandName": "Brand Name",
+    "category": "Category *",
+    "compound": "Compound *",
+    "dosage": "Dosage *",
+    "cancel": "Cancel",
+    "lookupError": "Could not load categories and manufacturers. Reload the page or sign in again.",
+    "creationFailed": "Product creation failed."
+  },
+  "ProductUpdateForm": {
+    "manageCategoryManufacturerAndDosageInformation": "Manage category, manufacturer and dosage information.",
+    "updateProductInformationAndManageIts": "Update product information and manage its details.",
+    "editTheMainProductInformation": "Edit the main product information.",
+    "enableOrDisableThisProduct": "Enable or disable this product.",
+    "editTheProductDescription": "Edit the product description.",
+    "writeProductDescription": "Write product description...",
+    "productClassification": "Product Classification",
+    "selectManufacturer": "Select manufacturer",
+    "basicInformation": "Basic Information",
+    "scientificName": "Scientific Name",
+    "selectCategory": "Select category",
+    "productStatus": "Product Status",
+    "updateProduct": "Update Product",
+    "resetChanges": "Reset Changes",
+    "editProduct": "Edit Product",
+    "productName": "Product Name",
+    "manufacturer": "Manufacturer",
+    "dosageForm": "Dosage Form",
+    "description": "Description",
+    "updating": "Updating...",
+    "brandName": "Brand Name",
+    "compound": "Compound",
+    "category": "Category",
+    "dosage": "Dosage"
+  },
+  "Shell": {
+    "PharmaLink":"PharmaLink",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "preferences": "Preferences",
+    "language": "Language",
+    "enterprise": "Enterprise",
+    "unableToLoadUser": "Unable to load user",
+    "loadingUser": "Loading user...",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "checkingAuth": "Checking authentication...",
+    "logoutDialogTitle": "Log out?",
+    "logoutDialogDescription": "Are you sure you want to log out of your account on this device?"
+  },
+  "Meta": {
+    "title": "Dashboard",
+    "description": "Platform management dashboard"
+  },
+  "ProductsPage": {
+    "loading": "Loading products...",
+    "loadFailed": "Failed to load products.",
+    "updated": "Product updated successfully.",
+    "updateFailed": "Failed to update the product. Please try again."
+  },
+  "ConfirmDelete": {
+    "title": "Confirm deletion",
+    "description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "deleting": "Deleting..."
+  },
+  "Toasts": {
+    "productCreated": "Product created successfully.",
+    "productCreateFailed": "Failed to create the product.",
+    "productUpdated": "Product updated successfully.",
+    "productUpdateFailed": "Failed to update the product.",
+    "productDeleted": "Product deleted successfully.",
+    "productDeleteFailed": "Failed to delete the product.",
+    "roleCreated": "Role created successfully.",
+    "roleCreateFailed": "Failed to create the role.",
+    "roleUpdated": "Role updated successfully.",
+    "roleUpdateFailed": "Failed to update the role.",
+    "roleDeleted": "Role deleted successfully.",
+    "roleDeleteFailed": "Failed to delete the role.",
+    "staffCreated": "Staff member created successfully.",
+    "staffCreateFailed": "Failed to create the staff member.",
+    "staffUpdated": "Staff member updated successfully.",
+    "staffUpdateFailed": "Failed to update the staff member.",
+    "staffDeleted": "Staff member deleted successfully.",
+    "staffDeleteFailed": "Failed to delete the staff member."
+  },
+  "Gallery": {
+    "zoom": "Enlarge image",
+    "showImage": "Show image {number}"
   }
 }

@@ -4,6 +4,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { Product } from "@/features/product/types/get-all-products-type";
 import { dataTableFeatures } from "@/components/shared/data-table/data-table-features";
 import { Checkbox } from "@/components/ui/checkbox";
+import ToneBadge from "@/components/shared/tone-badge";
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2 } from "lucide-react";
 
@@ -77,7 +78,15 @@ export function getProductColumns({
         </button>
       ),
     },
-    { accessorKey: "sku", header: labels.sku },
+    {
+      accessorKey: "sku",
+      header: labels.sku,
+      cell: ({ row }) => (
+        <span className="font-mono text-xs text-muted-foreground">
+          {row.original.sku}
+        </span>
+      ),
+    },
     { accessorKey: "scientific_name", header: labels.scientificName },
     { accessorKey: "brand_name", header: labels.brandName },
     { accessorKey: "compound", header: labels.compound },
@@ -87,21 +96,36 @@ export function getProductColumns({
       id: "category",
       accessorFn: (row) => row.category?.name,
       header: labels.category,
+      cell: ({ row }) =>
+        row.original.category?.name ? (
+          <ToneBadge tone="info">{row.original.category.name}</ToneBadge>
+        ) : (
+          "—"
+        ),
     },
     {
       id: "manufacturer",
       accessorFn: (row) => row.manufacturer?.name,
       header: labels.manufacturer,
+      cell: ({ row }) =>
+        row.original.manufacturer?.name ? (
+          <ToneBadge tone="violet">{row.original.manufacturer.name}</ToneBadge>
+        ) : (
+          "—"
+        ),
     },
     {
       accessorKey: "is_active",
       header: labels.status,
       cell: ({ row }) => (
-        <span>
+        <ToneBadge
+          dot
+          tone={isProductActive(row.original.is_active) ? "success" : "neutral"}
+        >
           {isProductActive(row.original.is_active)
             ? labels.active
             : labels.inactive}
-        </span>
+        </ToneBadge>
       ),
     },
     {

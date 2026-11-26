@@ -1,5 +1,6 @@
-
 "use client";
+
+import { useTranslations } from "next-intl";
 
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -43,6 +44,7 @@ export default function UpdateProductForms({
   isPending = false,
   onSubmit,
 }: UpdateProductFormsProps) {
+  const t = useTranslations("ProductUpdateForm");
   const [form, setForm] = useState(initialValues);
 
   // تحديث النموذج عندما تصل بيانات المنتج من API
@@ -71,10 +73,10 @@ export default function UpdateProductForms({
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight">
-          Edit Product
+          {t("editProduct")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Update product information and manage its details.
+          {t("updateProductInformationAndManageIts")}
         </p>
       </div>
 
@@ -84,17 +86,17 @@ export default function UpdateProductForms({
         <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
           <div className="mb-6">
             <h2 className="text-lg font-semibold">
-              Basic Information
+              {t("basicInformation")}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Edit the main product information.
+              {t("editTheMainProductInformation")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 
             <div className="space-y-2">
-              <Label htmlFor="name">Product Name</Label>
+              <Label htmlFor="name">{t("productName")}</Label>
               <Input
                 id="name"
                 value={form.name}
@@ -104,7 +106,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="scientific_name">Scientific Name</Label>
+              <Label htmlFor="scientific_name">{t("scientificName")}</Label>
               <Input
                 id="scientific_name"
                 value={form.scientific_name}
@@ -115,7 +117,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="brand_name">Brand Name</Label>
+              <Label htmlFor="brand_name">{t("brandName")}</Label>
               <Input
                 id="brand_name"
                 value={form.brand_name}
@@ -126,7 +128,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="compound">Compound</Label>
+              <Label htmlFor="compound">{t("compound")}</Label>
               <Input
                 id="compound"
                 value={form.compound}
@@ -143,17 +145,17 @@ export default function UpdateProductForms({
         <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
           <div className="mb-6">
             <h2 className="text-lg font-semibold">
-              Product Classification
+              {t("productClassification")}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Manage category, manufacturer and dosage information.
+              {t("manageCategoryManufacturerAndDosageInformation")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 
             <div className="space-y-2">
-              <Label htmlFor="category_id">Category</Label>
+              <Label htmlFor="category_id">{t("category")}</Label>
               <select
                 id="category_id"
                 value={form.category_id}
@@ -163,7 +165,7 @@ export default function UpdateProductForms({
                 required
                 className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               >
-                <option value="">Select category</option>
+                <option value="">{t("selectCategory")}</option>
                 {categories.map((category) => (
                   <option key={category.id} value={category.id}>
                     {category.name}
@@ -173,7 +175,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="manufacturer_id">Manufacturer</Label>
+              <Label htmlFor="manufacturer_id">{t("manufacturer")}</Label>
               <select
                 id="manufacturer_id"
                 value={form.manufacturer_id}
@@ -183,7 +185,7 @@ export default function UpdateProductForms({
                 required
                 className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               >
-                <option value="">Select manufacturer</option>
+                <option value="">{t("selectManufacturer")}</option>
                 {manufacturers.map((manufacturer) => (
                   <option key={manufacturer.id} value={manufacturer.id}>
                     {manufacturer.name}
@@ -193,7 +195,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="dosage">Dosage</Label>
+              <Label htmlFor="dosage">{t("dosage")}</Label>
               <Input
                 id="dosage"
                 value={form.dosage}
@@ -204,7 +206,7 @@ export default function UpdateProductForms({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="dosage_form">Dosage Form</Label>
+              <Label htmlFor="dosage_form">{t("dosageForm")}</Label>
               <Input
                 id="dosage_form"
                 value={form.dosage_form}
@@ -220,9 +222,9 @@ export default function UpdateProductForms({
         {/* Description */}
         <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
           <div className="mb-5">
-            <h2 className="text-lg font-semibold">Description</h2>
+            <h2 className="text-lg font-semibold">{t("description")}</h2>
             <p className="text-sm text-muted-foreground">
-              Edit the product description.
+              {t("editTheProductDescription")}
             </p>
           </div>
 
@@ -232,7 +234,7 @@ export default function UpdateProductForms({
               handleChange("description", e.target.value)
             }
             rows={5}
-            placeholder="Write product description..."
+            placeholder={t("writeProductDescription")}
           />
         </section>
 
@@ -240,9 +242,9 @@ export default function UpdateProductForms({
         <section className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="font-semibold">Product Status</h2>
+              <h2 className="font-semibold">{t("productStatus")}</h2>
               <p className="text-sm text-muted-foreground">
-                Enable or disable this product.
+                {t("enableOrDisableThisProduct")}
               </p>
             </div>
 
@@ -263,19 +265,19 @@ export default function UpdateProductForms({
             disabled={isPending}
             onClick={() => setForm(initialValues)}
           >
-            Reset Changes
+            {t("resetChanges")}
           </Button>
 
           <Button type="submit" disabled={isPending}>
             {isPending ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />
-                Updating...
+                {t("updating")}
               </>
             ) : (
               <>
                 <Save className="mr-2 size-4" />
-                Update Product
+                {t("updateProduct")}
               </>
             )}
           </Button>

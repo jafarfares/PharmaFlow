@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import MediaImage from "@/components/shared/media-image";
+import { useLocale, useTranslations } from "next-intl";
 import type { CategoryDetails } from "@/features/categories/types/show-categories-type";
 import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
 import ErrorView from "@/components/shared/error/Error";
@@ -11,15 +12,16 @@ interface CategoryDetailsProps {
 }
 
 export default function CategoryDetailsContainer({ id }: CategoryDetailsProps) {
+  const t = useTranslations("CategoryDialogs");
   const { data: category, isPending, isError } = useShowCategories(id);
 
   if (!Number.isInteger(id) || id <= 0) {
-    return <ErrorView message="Invalid category ID." />;
+    return <ErrorView message={t("invalidCategoryId")} />;
   }
 
   if (isPending) return <FullPageLoader />;
   if (isError || !category) {
-    return <ErrorView message="Failed to load category details." />;
+    return <ErrorView message={t("failedToLoadCategoryDetails")} />;
   }
 
   return <CategoryDetailsView category={category} />;
@@ -79,19 +81,16 @@ function CategoryDetailsView({ category }: { category: CategoryDetails }) {
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         <section className="rounded-xl border bg-card p-4">
           <h2 className="mb-4 font-medium">{labels.image}</h2>
-          {primaryImage?.url ? (
-            <div className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-muted">
-              <img
-                src={primaryImage.url}
-                alt={category.name}
-                className="h-full w-full object-contain"
-              />
-            </div>
-          ) : (
-            <div className="flex aspect-square items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground">
-              {labels.noImage}
-            </div>
-          )}
+          <MediaImage
+            src={primaryImage?.url}
+            alt={category.name}
+            aspect="aspect-square"
+            priority
+            className="rounded-lg border"
+            fallback={
+              <span className="text-sm text-muted-foreground">{labels.noImage}</span>
+            }
+          />
         </section>
 
         <section className="rounded-xl border bg-card p-5">

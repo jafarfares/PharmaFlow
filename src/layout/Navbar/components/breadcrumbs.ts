@@ -10,6 +10,7 @@ export const breadcrumbConfig = {
     "Communication":"Communication",
     "slider":"slider",
     "notifications":"notifications",
+    "my":"my",
     "governorates":"governorates",
     "team":"team",
     "staff":"staff",

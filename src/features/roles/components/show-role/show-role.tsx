@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -31,9 +32,11 @@ type ShowRoleProps = {
 
 export default function ShowRole({ role }: ShowRoleProps) {
   const router = useRouter();
+  const t = useTranslations("roles.show");
+  const locale = useLocale();
 
   const formatDate = (date: string) => {
-    return new Intl.DateTimeFormat("en-GB", {
+    return new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
       timeStyle: "medium",
     }).format(new Date(date));
@@ -41,22 +44,22 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
   const information = [
     {
-      label: "Role ID",
+      label: t("roleId"),
       value: role.id,
       icon: Hash,
     },
     {
-      label: "Role Name",
+      label: t("roleName"),
       value: role.name,
       icon: UserRound,
     },
     {
-      label: "Organization Type",
+      label: t("organizationType"),
       value: role.organization_type,
       icon: Building2,
     },
     {
-      label: "Organization ID",
+      label: t("organizationId"),
       value: role.organization_id,
       icon: Hash,
     },
@@ -69,15 +72,15 @@ export default function ShowRole({ role }: ShowRoleProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground">
-            Roles Management / Details
+            {t("breadcrumb")}
           </p>
 
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Role Details
+            {t("title")}
           </h1>
 
           <p className="text-sm text-muted-foreground">
-            View role information and assigned permissions.
+            {t("description")}
           </p>
         </div>
 
@@ -85,8 +88,8 @@ export default function ShowRole({ role }: ShowRoleProps) {
           variant="outline"
           onClick={() => router.push("/roles")}
         >
-          <ArrowLeft className="size-4" />
-          Back to Roles
+          <ArrowLeft className="size-4 rtl:rotate-180" />
+          {t("back")}
         </Button>
       </div>
 
@@ -104,13 +107,13 @@ export default function ShowRole({ role }: ShowRoleProps) {
               </h2>
 
               <p className="text-sm text-muted-foreground">
-                {role.organization_type} · Organization #{role.organization_id}
+                {role.organization_type} · {t("organizationNumber", { id: role.organization_id })}
               </p>
             </div>
           </div>
 
           <Badge variant={role.is_admin ? "default" : "secondary"}>
-            {role.is_admin ? "Administrator" : "Regular Role"}
+            {role.is_admin ? t("administrator") : t("regularRole")}
           </Badge>
         </CardContent>
       </Card>
@@ -120,11 +123,11 @@ export default function ShowRole({ role }: ShowRoleProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="size-5" />
-            Role Information
+            {t("roleInformation")}
           </CardTitle>
 
           <CardDescription>
-            General information about this role.
+            {t("roleInformationDescription")}
           </CardDescription>
         </CardHeader>
 
@@ -157,17 +160,17 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
               <div>
                 <p className="text-sm font-medium">
-                  System Administrator
+                  {t("systemAdministrator")}
                 </p>
 
                 <p className="text-xs text-muted-foreground">
-                  Administrator access status
+                  {t("adminStatus")}
                 </p>
               </div>
             </div>
 
             <Badge variant={role.is_admin ? "default" : "secondary"}>
-              {role.is_admin ? "Enabled" : "Disabled"}
+              {role.is_admin ? t("enabled") : t("disabled")}
             </Badge>
           </div>
         </CardContent>
@@ -180,16 +183,16 @@ export default function ShowRole({ role }: ShowRoleProps) {
             <div className="space-y-1">
               <CardTitle className="flex items-center gap-2">
                 <KeyRound className="size-5" />
-                Assigned Permissions
+                {t("assignedPermissions")}
               </CardTitle>
 
               <CardDescription>
-                Permissions assigned to this role.
+                {t("assignedPermissionsDescription")}
               </CardDescription>
             </div>
 
             <Badge variant="secondary">
-              {role.permissions.length} Permissions
+              {t("permissionsCount", { count: role.permissions.length })}
             </Badge>
           </div>
         </CardHeader>
@@ -200,11 +203,11 @@ export default function ShowRole({ role }: ShowRoleProps) {
               <KeyRound className="mx-auto mb-3 size-8 text-muted-foreground" />
 
               <p className="font-medium">
-                No permissions assigned
+                {t("noPermissions")}
               </p>
 
               <p className="mt-1 text-sm text-muted-foreground">
-                This role currently has no permissions.
+                {t("noPermissionsDescription")}
               </p>
             </div>
           ) : (
@@ -227,14 +230,14 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
                     <Badge variant="outline" className="shrink-0 gap-1">
                       <CheckCircle2 className="size-3" />
-                      Assigned
+                      {t("assigned")}
                     </Badge>
                   </div>
 
                   <div className="mt-4 grid grid-cols-1 gap-2 border-t pt-3 text-xs sm:grid-cols-3">
                     <div className="flex justify-between gap-2 sm:block">
                       <span className="text-muted-foreground">
-                        Permission ID
+                        {t("permissionId")}
                       </span>
                       <p className="mt-1 font-medium">
                         {permission.id}
@@ -243,7 +246,7 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
                     <div className="flex justify-between gap-2 sm:block">
                       <span className="text-muted-foreground">
-                        Pivot Role ID
+                        {t("pivotRoleId")}
                       </span>
                       <p className="mt-1 font-medium">
                         {permission.pivot.role_id}
@@ -252,7 +255,7 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
                     <div className="flex justify-between gap-2 sm:block">
                       <span className="text-muted-foreground">
-                        Pivot Permission ID
+                        {t("pivotPermissionId")}
                       </span>
                       <p className="mt-1 font-medium">
                         {permission.pivot.permission_id}
@@ -262,11 +265,11 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
                   <div className="mt-3 flex flex-wrap gap-4 border-t pt-3 text-xs text-muted-foreground">
                     <span>
-                      Created: {formatDate(permission.created_at)}
+                      {t("created")}: {formatDate(permission.created_at)}
                     </span>
 
                     <span>
-                      Updated: {formatDate(permission.updated_at)}
+                      {t("updated")}: {formatDate(permission.updated_at)}
                     </span>
                   </div>
                 </div>
@@ -279,10 +282,10 @@ export default function ShowRole({ role }: ShowRoleProps) {
       {/* Timestamps */}
       <Card>
         <CardHeader>
-          <CardTitle>Record Information</CardTitle>
+          <CardTitle>{t("recordInformation")}</CardTitle>
 
           <CardDescription>
-            Creation and last update timestamps.
+            {t("recordDescription")}
           </CardDescription>
         </CardHeader>
 
@@ -293,7 +296,7 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
               <div className="min-w-0">
                 <p className="text-sm text-muted-foreground">
-                  Created At
+                  {t("createdAt")}
                 </p>
 
                 <p className="mt-1 break-words text-sm font-medium">
@@ -307,7 +310,7 @@ export default function ShowRole({ role }: ShowRoleProps) {
 
               <div className="min-w-0">
                 <p className="text-sm text-muted-foreground">
-                  Updated At
+                  {t("updatedAt")}
                 </p>
 
                 <p className="mt-1 break-words text-sm font-medium">

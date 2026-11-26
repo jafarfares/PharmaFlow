@@ -4,7 +4,10 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { z } from "zod";
 import axios from "axios";
 
@@ -18,9 +21,10 @@ import { useCreateStaff } from "@/features/staff/hooks/useCreateStaff";
 export default function CreateStaffForm() {
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("Staff");
 
   const createStaff = useCreateStaff();
-  const createErrorMessage = getCreateErrorMessage(createStaff.error);
+  const createErrorMessage = getCreateErrorMessage(createStaff.error, t("createFailed"));
 
   const {
     register,
@@ -52,61 +56,84 @@ export default function CreateStaffForm() {
     }
   }
 
+  const fieldError = (message?: string) =>
+    message ? (t.has(`validation.${message}`) ? t(`validation.${message}`) : message) : null;
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <div>
-        <label>Name</label>
-        <input {...register("name")} />
-        {errors.name && <p>{errors.name.message}</p>}
-      </div>
+    <main className="space-y-5 p-6">
+      <header>
+        <h1 className="text-2xl font-semibold">{t("createTitle")}</h1>
+        <p className="text-sm text-muted-foreground">{t("createDescription")}</p>
+      </header>
 
-      <div>
-        <label>Email</label>
-        <input type="email" {...register("email")} />
-        {errors.email && <p>{errors.email.message}</p>}
-      </div>
-
-      <div>
-        <label>Password</label>
-        <input type="password" {...register("password")} />
-        {errors.password && <p>{errors.password.message}</p>}
-      </div>
-
-      <div>
-        <label>Phone</label>
-        <input type="tel" {...register("phone")} />
-        {errors.phone && <p>{errors.phone.message}</p>}
-      </div>
-
-      <div>
-        <label>
-          <input type="checkbox" {...register("is_active")} />
-          Active
-        </label>
-      </div>
-
-      {createStaff.isError && (
-        <p role="alert">{createErrorMessage}</p>
-      )}
-
-      <button type="submit" disabled={createStaff.isPending}>
-        {createStaff.isPending ? "Creating..." : "Create Staff"}
-      </button>
-
-      <button
-        type="button"
-        onClick={() => router.back()}
-        disabled={createStaff.isPending}
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="w-full max-w-2xl space-y-6 rounded-xl border bg-card p-6 shadow-sm"
       >
-        Cancel
-      </button>
-    </form>
+        <div className="space-y-2">
+          <Label htmlFor="staff-name">{t("form.name")}</Label>
+          <Input id="staff-name" {...register("name")} aria-invalid={!!errors.name} />
+          {errors.name && (
+            <p className="text-sm text-destructive">{fieldError(errors.name.message)}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="staff-email">{t("form.email")}</Label>
+          <Input id="staff-email" type="email" {...register("email")} aria-invalid={!!errors.email} />
+          {errors.email && (
+            <p className="text-sm text-destructive">{fieldError(errors.email.message)}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="staff-password">{t("form.password")}</Label>
+          <Input id="staff-password" type="password" {...register("password")} aria-invalid={!!errors.password} />
+          {errors.password && (
+            <p className="text-sm text-destructive">{fieldError(errors.password.message)}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="staff-phone">{t("form.phone")}</Label>
+          <Input id="staff-phone" type="tel" {...register("phone")} />
+          {errors.phone && (
+            <p className="text-sm text-destructive">{fieldError(errors.phone.message)}</p>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <input id="staff-active" type="checkbox" className="size-4" {...register("is_active")} />
+          <Label htmlFor="staff-active">{t("status.active")}</Label>
+        </div>
+
+        {createStaff.isError && (
+          <p role="alert" className="text-sm text-destructive">
+            {createErrorMessage}
+          </p>
+        )}
+
+        <div className="flex justify-end gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => router.back()}
+            disabled={createStaff.isPending}
+          >
+            {t("form.cancel")}
+          </Button>
+          <Button type="submit" disabled={createStaff.isPending}>
+            {createStaff.isPending ? t("form.creating") : t("form.create")}
+          </Button>
+        </div>
+      </form>
+    </main>
   );
 }
 
-function getCreateErrorMessage(error: unknown): string {
+function getCreateErrorMessage(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) {
-    return error instanceof Error ? error.message : "Failed to create staff.";
+    return error instanceof Error ? error.message : fallback;
   }
 
   const data: unknown = error.response?.data;
@@ -143,5 +170,5 @@ function getCreateErrorMessage(error: unknown): string {
     }
   }
 
-  return error.message || "Failed to create staff.";
+  return error.message || fallback;
 }

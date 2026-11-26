@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -24,6 +25,7 @@ type StaffFormValues = Pick<Staff, "name" | "email" | "is_active"> & {
 
 export default function StaffEditForm({ staff }: StaffEditFormProps) {
   const router = useRouter();
+  const t = useTranslations("Staff");
   const updateStaff = useStaffUpdate();
   const [form, setForm] = useState<StaffFormValues>({
     name: staff.name,
@@ -48,7 +50,7 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
     ? updateStaff.error.response?.data?.message ?? updateStaff.error.message
     : updateStaff.error instanceof Error
       ? updateStaff.error.message
-      : "The update failed. Please try again.";
+      : t("updateFailed");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +60,9 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
 
     if (!result.success) {
       setValidationError(
-        result.error.issues[0]?.message ?? "Please check the form fields.",
+        t.has(`validation.${result.error.issues[0]?.message}`)
+          ? t(`validation.${result.error.issues[0].message}`)
+          : t("checkFields"),
       );
       return;
     }
@@ -81,7 +85,7 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
       className="space-y-6 rounded-xl border bg-card p-6 shadow-sm"
     >
       <div className="space-y-2">
-        <Label htmlFor="staff-name">Staff name</Label>
+        <Label htmlFor="staff-name">{t("form.name")}</Label>
         <Input
           id="staff-name"
           value={form.name}
@@ -94,7 +98,7 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="staff-email">Email address</Label>
+        <Label htmlFor="staff-email">{t("form.email")}</Label>
         <Input
           id="staff-email"
           type="email"
@@ -107,7 +111,7 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="staff-phone">Phone number</Label>
+        <Label htmlFor="staff-phone">{t("form.phone")}</Label>
         <Input
           id="staff-phone"
           type="tel"
@@ -128,7 +132,7 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
           }
           disabled={updateStaff.isPending}
         />
-        <Label htmlFor="staff-active">Active</Label>
+        <Label htmlFor="staff-active">{t("status.active")}</Label>
       </div>
 
       {(validationError || updateStaff.isError) && (
@@ -144,10 +148,10 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
           disabled={updateStaff.isPending}
           onClick={() => router.push("/staff")}
         >
-          Cancel
+          {t("form.cancel")}
         </Button>
         <Button type="submit" disabled={updateStaff.isPending}>
-          {updateStaff.isPending ? "Saving…" : "Save changes"}
+          {updateStaff.isPending ? t("form.saving") : t("form.save")}
         </Button>
       </div>
     </form>

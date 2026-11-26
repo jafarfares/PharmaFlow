@@ -4,16 +4,18 @@ import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
 import StaffError from "@/app/[locale]/error";
 import StaffEditForm from "@/features/staff/components/StaffEditForm";
 import useStaffById from "@/features/staff/hooks/useStaffById";
+import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import Header from "@/app/[locale]/(team)/staff/[id]/edit/header"
 export default function EditStaffPage() {
+  const t = useTranslations("Staff");
   const { id } = useParams<{ id: string }>();
   const staffId = Number(id);
   const isValidId = Number.isInteger(staffId) && staffId > 0;
   const staffQuery = useStaffById(isValidId ? staffId : 0);
 
   if (!isValidId) {
-    return <StaffError message="The staff ID in this URL is invalid." />;
+    return <StaffError message={t("invalidId")} />;
   }
 
   if (staffQuery.error) {
@@ -22,7 +24,7 @@ export default function EditStaffPage() {
         message={
           staffQuery.error instanceof Error
             ? staffQuery.error.message
-            : "Failed to load this staff member."
+            : t("loadOneFailed")
         }
       />
     );

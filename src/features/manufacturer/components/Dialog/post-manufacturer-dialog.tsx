@@ -1,5 +1,6 @@
-
 "use client";
+
+import { useTranslations } from "next-intl";
 
 import { useState } from "react";
 
@@ -24,6 +25,7 @@ export default function CreateManufacturerDialog({
   open,
   onOpenChange,
 }: CreateManufacturerDialogProps) {
+  const t = useTranslations("ManufacturerDialog");
   const [name, setName] = useState("");
   const [country, setCountry] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -67,41 +69,41 @@ export default function CreateManufacturerDialog({
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Manufacturer</DialogTitle>
+          <DialogTitle>{t("addManufacturer")}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="manufacturer-name">
-              Manufacturer Name
+              {t("manufacturerName")}
             </label>
 
             <Input
               id="manufacturer-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Enter manufacturer name"
+              placeholder={t("enterManufacturerName")}
               required
             />
           </div>
 
           <div className="space-y-2">
             <label htmlFor="manufacturer-country">
-              Country
+              {t("country")}
             </label>
 
             <Input
               id="manufacturer-country"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              placeholder="Enter country"
+              placeholder={t("enterCountry")}
               required
             />
           </div>
 
           <div className="space-y-2">
             <label htmlFor="manufacturer-image">
-              Manufacturer Image
+              {t("manufacturerImage")}
             </label>
 
             <Input
@@ -124,7 +126,7 @@ export default function CreateManufacturerDialog({
               !file
             }
           >
-            {isPending ? "Creating..." : "Create Manufacturer"}
+            {isPending ? t("creating") : t("createManufacturer")}
           </Button>
         </form>
       </DialogContent>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { Upload, X, ImagePlus, PackagePlus } from "lucide-react";
@@ -15,6 +17,7 @@ import useCreateProduct from "@/features/product/hook/useCreateProduct";
 import useProductLookups from "@/features/product/hook/useProductLookups";
 
 export default function CreateProductForm() {
+  const t = useTranslations("ProductForm");
   const createProduct = useCreateProduct();
   const lookups = useProductLookups();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -37,7 +40,7 @@ export default function CreateProductForm() {
   const [previews, setPreviews] = useState<string[]>([]);
   const [validationError, setValidationError] = useState("");
 
-  const createErrorMessage = getCreateProductError(createProduct.error);
+  const createErrorMessage = getCreateProductError(createProduct.error, t("creationFailed"));
 
   // Generate image previews
   useEffect(() => {
@@ -86,7 +89,7 @@ export default function CreateProductForm() {
     event.preventDefault();
     setValidationError("");
     if (!images.length) {
-      setValidationError("Please upload at least one product image.");
+      setValidationError(t("pleaseUploadAtLeastOneProduct"));
       return;
     }
 
@@ -139,37 +142,37 @@ export default function CreateProductForm() {
           <HeadBasicInformation />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <FormField label="Product Name *">
+            <FormField label={t("productName")}>
               <Input
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Enter product name"
+                placeholder={t("enterProductName")}
               />
             </FormField>
 
-            <FormField label="Scientific Name *">
+            <FormField label={t("scientificName")}>
               <Input
                 required
                 value={form.scientific_name}
                 onChange={(e) =>
                   setForm({ ...form, scientific_name: e.target.value })
                 }
-                placeholder="Enter scientific name"
+                placeholder={t("enterScientificName")}
               />
             </FormField>
 
-            <FormField label="Brand Name">
+            <FormField label={t("brandName")}>
               <Input
                 value={form.brand_name}
                 onChange={(e) =>
                   setForm({ ...form, brand_name: e.target.value })
                 }
-                placeholder="Enter brand name"
+                placeholder={t("enterBrandName")}
               />
             </FormField>
 
-            <FormField label="Category *">
+            <FormField label={t("category")}>
               <select
                 required
                 value={form.category_id}
@@ -182,7 +185,7 @@ export default function CreateProductForm() {
                 <option value="">
                   {lookups.isPending
                     ? "Loading categories..."
-                    : "Select category"}
+                    : t("selectCategory")}
                 </option>
                 {lookups.data?.categories.map((category) => (
                   <option key={category.id} value={category.id}>
@@ -192,7 +195,7 @@ export default function CreateProductForm() {
               </select>
             </FormField>
 
-            <FormField label="Manufacturer *">
+            <FormField label={t("manufacturer")}>
               <select
                 required
                 value={form.manufacturer_id}
@@ -205,7 +208,7 @@ export default function CreateProductForm() {
                 <option value="">
                   {lookups.isPending
                     ? "Loading manufacturers..."
-                    : "Select manufacturer"}
+                    : t("selectManufacturer")}
                 </option>
                 {lookups.data?.manufacturers.map((manufacturer) => (
                   <option key={manufacturer.id} value={manufacturer.id}>
@@ -222,32 +225,32 @@ export default function CreateProductForm() {
           <HeadPharmaceuticalDetails />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <FormField label="Compound *">
+            <FormField label={t("compound")}>
               <Input
                 required
                 value={form.compound}
                 onChange={(e) => setForm({ ...form, compound: e.target.value })}
-                placeholder="Enter compound"
+                placeholder={t("enterCompound")}
               />
             </FormField>
 
-            <FormField label="Dosage *">
+            <FormField label={t("dosage")}>
               <Input
                 required
                 value={form.dosage}
                 onChange={(e) => setForm({ ...form, dosage: e.target.value })}
-                placeholder="e.g. 500 mg"
+                placeholder={t("eG500Mg")}
               />
             </FormField>
 
-            <FormField label="Dosage Form *">
+            <FormField label={t("dosageForm")}>
               <Input
                 required
                  value={form.dosage_form}
                 onChange={(e) =>
                   setForm({ ...form, dosage_form: e.target.value })
                 }
-                placeholder="Enter dosage form"
+                placeholder={t("enterDosageForm")}
               />
               {/* <input
                 type="text"
@@ -256,15 +259,15 @@ export default function CreateProductForm() {
                 onChange={(e) =>
                   setForm({ ...form, dosage_form: e.target.value })
                 }
-                placeholder="Enter dosage form"
+                placeholder={t("enterDosageForm")}
                 className="h-10 w-full rounded-md border bg-background px-3 text-sm"
               /> */}
             </FormField>
 
             <div className="sm:col-span-2">
-              <FormField label="Description">
+              <FormField label={t("description")}>
                 <Textarea
-                  placeholder="Enter product description..."
+                  placeholder={t("enterProductDescription")}
                   value={form.description}
                   onChange={(e) =>
                     setForm({ ...form, description: e.target.value })
@@ -280,9 +283,9 @@ export default function CreateProductForm() {
         {/* Product Images */}
         <section className="rounded-xl border bg-card p-5 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-lg font-semibold">Product Images</h2>
+            <h2 className="text-lg font-semibold">{t("productImages")}</h2>
             <p className="text-sm text-muted-foreground">
-              Upload images and choose the primary image.
+              {t("uploadImagesAndChooseThePrimary")}
             </p>
           </div>
 
@@ -296,15 +299,15 @@ export default function CreateProductForm() {
             </div>
 
             <div>
-              <p className="text-sm font-medium">Click to upload images</p>
+              <p className="text-sm font-medium">{t("clickToUploadImages")}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Select one or multiple images
+                {t("selectOneOrMultipleImages")}
               </p>
             </div>
 
             <Button type="button" variant="outline" size="sm">
               <Upload className="size-4" />
-              Browse Images
+              {t("browseImages")}
             </Button>
 
             <input
@@ -313,7 +316,7 @@ export default function CreateProductForm() {
               accept="image/*"
               multiple
               hidden
-              aria-label="Upload product images"
+              aria-label={t("uploadProductImages")}
               onChange={handleImageUpload}
             />
           </div>
@@ -322,7 +325,7 @@ export default function CreateProductForm() {
           {previews.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium">Uploaded Images</h3>
+                <h3 className="text-sm font-medium">{t("uploadedImages")}</h3>
                 <span className="text-xs text-muted-foreground">
                   {images.length} images
                 </span>
@@ -346,7 +349,7 @@ export default function CreateProductForm() {
                       type="button"
                       onClick={() => removeImage(index)}
                       className="absolute right-2 top-2 rounded-full bg-background p-1.5 shadow opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
-                      aria-label="Remove image"
+                      aria-label={t("removeImage")}
                     >
                       <X className="size-4" />
                     </button>
@@ -362,7 +365,7 @@ export default function CreateProductForm() {
                     >
                       {primaryIndex === index
                         ? "Primary Image"
-                        : "Set as Primary"}
+                        : t("setAsPrimary")}
                     </button>
                   </div>
                 ))}
@@ -374,9 +377,9 @@ export default function CreateProductForm() {
         <section className="rounded-xl border bg-card p-5 sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-semibold">Product Status</h2>
+              <h2 className="font-semibold">{t("productStatus")}</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Control whether this product is active.
+                {t("controlWhetherThisProductIsActive")}
               </p>
             </div>
             <Switch checked={isActive} onCheckedChange={setIsActive} />
@@ -390,12 +393,12 @@ export default function CreateProductForm() {
             variant="outline"
             onClick={() => window.history.back()}
           >
-            Cancel
+            {t("cancel")}
           </Button>
 
           <Button type="submit" disabled={createProduct.isPending}>
             <PackagePlus className="size-4" />
-            {createProduct.isPending ? "Creating..." : "Create Product"}
+            {createProduct.isPending ? t("creating") : t("createProduct")}
           </Button>
         </div>
         {createProduct.isError && (
@@ -410,13 +413,12 @@ export default function CreateProductForm() {
         )}
         {lookups.isError && (
           <p role="alert" className="text-sm text-destructive">
-            Could not load categories and manufacturers. Reload the page or sign
-            in again.
+            {t("lookupError")}
           </p>
         )}
         {createProduct.isSuccess && (
           <p role="status" className="text-sm text-green-600">
-            Product created successfully.
+            {t("productCreatedSuccessfully")}
           </p>
         )}
       </form>
@@ -459,9 +461,9 @@ async function toJpegFile(file: File): Promise<File> {
   return new File([jpegBlob], `${baseName}.jpg`, { type: "image/jpeg" });
 }
 
-function getCreateProductError(error: unknown): string {
+function getCreateProductError(error: unknown, fallback: string): string {
   if (!axios.isAxiosError(error)) {
-    return error instanceof Error ? error.message : "Product creation failed.";
+    return error instanceof Error ? error.message : fallback;
   }
 
   const response = error.response?.data as
@@ -475,7 +477,7 @@ function getCreateProductError(error: unknown): string {
     validationMessages.join(", ") ||
     response?.message ||
     error.message ||
-    "Product creation failed."
+    fallback
   );
 }
 

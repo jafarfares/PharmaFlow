@@ -1,9 +1,12 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { getApiErrorMessage, notifyError, notifySuccess } from "@/lib/notify";
 import { createRole } from "@/features/roles/api/post-role/create-role";
 
 export function useCreateRole() {
   const queryClient = useQueryClient();
+  const t = useTranslations("Toasts");
 
   return useMutation({
     mutationFn: createRole,
@@ -13,6 +16,10 @@ export function useCreateRole() {
       await queryClient.invalidateQueries({
         queryKey: ["roles"],
       });
+      notifySuccess(t("roleCreated"));
+    },
+    onError: (error) => {
+      notifyError(getApiErrorMessage(error, t("roleCreateFailed")));
     },
   });
 }

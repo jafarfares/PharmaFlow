@@ -39,7 +39,7 @@ export function NavMain({
   const t = useTranslations("sidebar");
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>{t("platform")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -62,7 +62,7 @@ export function NavMain({
                   }
                 >
                   <ChevronRight />
-                  <span className="sr-only">Toggle</span>
+                  <span className="sr-only">{t("toggle")}</span>
                 </CollapsibleTrigger>
                 <CollapsibleContent>
                   <SidebarMenuSub>

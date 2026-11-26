@@ -25,12 +25,13 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import ImageGallery from "@/components/shared/image-gallery";
 
 export default function ShowProduct() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const t = useTranslations("Products.show product");
+  const tStatus = useTranslations("Products");
 
   const productId = Number(params.id);
 
@@ -50,7 +51,7 @@ export default function ShowProduct() {
   // Error
   if (isError || !product) {
     return (
-      <Error message="Failed to load product information."/>
+      <Error message={t("loadFailed")}/>
     );
   }
 
@@ -92,51 +93,27 @@ export default function ShowProduct() {
 
         {/* Product Images */}
         <Card className="overflow-hidden">
-          <CardContent className="space-y-4 p-4 sm:p-6">
-
-            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-muted/50">
-              {primaryImage ? (
-                <img
-                  src={primaryImage.url}
-                  alt={product.name}
-                  className="h-full w-full object-contain p-4"
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-3 text-muted-foreground">
-                  <ImageIcon className="size-16" />
-                  <span className="text-sm">{t("No product image")}</span>
-                </div>
+          <CardContent className="p-4 sm:p-6">
+            <ImageGallery
+              images={(product.media ?? []).slice().sort(
+                (x, y) => Number(y.id === primaryImage?.id) - Number(x.id === primaryImage?.id),
               )}
-
-              <Badge
-                variant={product.is_active ? "default" : "secondary"}
-                className="absolute end-4 top-4 gap-1"
-              >
-                {product.is_active ? (
-                  <CheckCircle2 className="size-3" />
-                ) : (
-                  <XCircle className="size-3" />
-                )}
-                {product.is_active ? "Active" : "Inactive"}
-              </Badge>
-            </div>
-
-            {/* Additional Images */}
-            {otherImages.length > 0 && (
-              <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
-                {otherImages.map((image) => (
-                  <div
-                    key={image.id}
-                    className="flex aspect-square items-center justify-center overflow-hidden rounded-lg border bg-muted/30"
-                  >
-                    <img src={image.url}
-                      alt={product.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+              alt={product.name}
+              emptyLabel={t("No product image")}
+              overlay={
+                <Badge
+                  variant={product.is_active ? "default" : "secondary"}
+                  className="gap-1"
+                >
+                  {product.is_active ? (
+                    <CheckCircle2 className="size-3" />
+                  ) : (
+                    <XCircle className="size-3" />
+                  )}
+                  {product.is_active ? tStatus("Active") : tStatus("Inactive")}
+                </Badge>
+              }
+            />
           </CardContent>
         </Card>
 
@@ -161,7 +138,7 @@ export default function ShowProduct() {
               </CardTitle>
 
               <p className="text-sm text-muted-foreground">
-                {product.scientific_name || "No scientific name"}
+                {product.scientific_name || t("noScientificName")}
               </p>
             </div>
           </CardHeader>
@@ -229,7 +206,7 @@ export default function ShowProduct() {
 
         <CardContent>
           <p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
-            {product.description || "No description available."}
+            {product.description || t("noDescription")}
           </p>
         </CardContent>
       </Card>
@@ -271,6 +248,7 @@ function InfoItem({
   label: string;
   value?: string | number | null;
 }) {
+  const t = useTranslations("Products.show product");
   return (
     <div className="flex min-w-0 items-start gap-3">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -283,7 +261,7 @@ function InfoItem({
         </p>
 
         <p className="break-words text-sm font-semibold">
-          {value || "Not provided"}
+          {value || t("notProvided")}
         </p>
       </div>
     </div>

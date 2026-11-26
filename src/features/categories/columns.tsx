@@ -78,8 +78,10 @@ export default function useCategoriesColumns({
       cell: ({ row }) => formatDate(row.original.updated_at),
     },
     {
-      accessorKey: "Ation",
+      id: "actions",
       header: "",
+      enableSorting: false,
+      enableHiding: false,
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Button

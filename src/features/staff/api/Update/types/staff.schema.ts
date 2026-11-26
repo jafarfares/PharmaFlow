@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const StaffUpdateSchema = z.object({
-  name: z.string().trim().min(2, "Name must contain at least 2 characters"),
-  email: z.email("Invalid email address"),
+  name: z.string().trim().min(2, "nameMin"),
+  email: z.email("emailInvalid"),
   password: z
     .string()
-    .min(6, "Password must be at least 6 characters")
+    .min(6, "passwordMin")
     .optional(),
   phone: z.preprocess(
     (value) =>
