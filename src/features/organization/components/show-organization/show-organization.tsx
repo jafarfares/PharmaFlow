@@ -23,8 +23,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { useGetOrganization } from "@/features/organization/hook/useOrganizations";
-import useOrganizationLabels from "@/features/organization/hook/useOrganizationLabels";
+import { useGetOrganization } from "@/features/organization/hooks/useOrganizations";
+import useOrganizationLabels from "@/features/organization/hooks/useOrganizationLabels";
 import EditOrganizationDialog from "@/features/organization/components/Dialog/edit-organization-dialog";
 import ReviewOrganizationDialog from "@/features/organization/components/Dialog/review-organization-dialog";
 import DeleteOrganizationDialog from "@/features/organization/components/Dialog/delete-organization-dialog";

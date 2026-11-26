@@ -2,14 +2,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import useDebouncedValue from "@/hooks/use-debounced-value";
 
 import DataTable from "@/components/shared/data-table/data-table";
-import useGetProduct from "@/features/product/hook/useGetProducts";
+import useGetProduct from "@/features/product/hooks/useGetProducts";
 import { getProductColumns } from "@/features/product/columns";
 import { useTranslations } from "next-intl";
 import HeaderProduct from "@/features/product/components/header/header-prodect";
 import Search from "@/features/product/components/search&create/search"
-import useDeleteProduct from "@/features/product/hook/useDeleteProduct";
+import useDeleteProduct from "@/features/product/hooks/useDeleteProduct";
 import { useRouter } from "next/navigation";
 import ConfirmDeleteDialog from "@/components/shared/confirm-dialog";
 import type { Product } from "@/features/product/types/get-all-products-type";
@@ -18,13 +19,14 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search.trim());
   const [status, setStatus] = useState("all");
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
   const deleteProduct = useDeleteProduct();
   const router = useRouter();
   const locale = useLocale();
 
-  const { data, isPending, isError } = useGetProduct(page, pageSize);
+  const { data, isPending, isError } = useGetProduct(page, pageSize, debouncedSearch);
 
   const t = useTranslations("Products.columns");
   const tl = useTranslations("ProductsPage");
@@ -75,7 +77,10 @@ export default function ProductsPage() {
     <HeaderProduct/>
     <Search
       search={search}
-      onSearchChange={setSearch}
+      onSearchChange={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
       status={status}
       onStatusChange={setStatus}
     />

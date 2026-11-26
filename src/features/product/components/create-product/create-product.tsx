@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
 import { Upload, X, ImagePlus, PackagePlus } from "lucide-react";
 import HeadCreatePage from "@/features/product/components/create-product/header";
 import HeadBasicInformation from "@/features/product/components/create-product/head-basic-information";
@@ -13,8 +12,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import useCreateProduct from "@/features/product/hook/useCreateProduct";
-import useProductLookups from "@/features/product/hook/useProductLookups";
+import useCreateProduct from "@/features/product/hooks/useCreateProduct";
+import useProductLookups from "@/features/product/hooks/useProductLookups";
+import { getApiErrorMessage } from "@/lib/notify";
 
 export default function CreateProductForm() {
   const t = useTranslations("ProductForm");
@@ -40,7 +40,7 @@ export default function CreateProductForm() {
   const [previews, setPreviews] = useState<string[]>([]);
   const [validationError, setValidationError] = useState("");
 
-  const createErrorMessage = getCreateProductError(createProduct.error, t("creationFailed"));
+  const createErrorMessage = getApiErrorMessage(createProduct.error, t("creationFailed"));
 
   // Generate image previews
   useEffect(() => {
@@ -459,26 +459,6 @@ async function toJpegFile(file: File): Promise<File> {
 
   const baseName = file.name.replace(/\.[^.]+$/, "") || "product-image";
   return new File([jpegBlob], `${baseName}.jpg`, { type: "image/jpeg" });
-}
-
-function getCreateProductError(error: unknown, fallback: string): string {
-  if (!axios.isAxiosError(error)) {
-    return error instanceof Error ? error.message : fallback;
-  }
-
-  const response = error.response?.data as
-    | { message?: string; errors?: Record<string, string | string[]> }
-    | undefined;
-  const validationMessages = Object.values(response?.errors ?? {}).flatMap(
-    (messages) => (Array.isArray(messages) ? messages : [messages]),
-  );
-
-  return (
-    validationMessages.join(", ") ||
-    response?.message ||
-    error.message ||
-    fallback
-  );
 }
 
 // Reusable field

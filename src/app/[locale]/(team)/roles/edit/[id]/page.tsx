@@ -7,6 +7,7 @@ import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
 import api from "@/lib/axios/client";
 import UpdateRole from "@/features/roles/components/update/update-role";
 import type { Role } from "@/features/roles/types/role.type";
+import { queryKeys } from "@/lib/query-keys";
 
 type RoleResponse = Role | { data: Role };
 
@@ -16,7 +17,7 @@ export default function UpdateRolesPage() {
   const roleId = Number(id);
   const isValidId = Number.isInteger(roleId) && roleId > 0;
   const roleQuery = useQuery({
-    queryKey: ["role", roleId],
+    queryKey: queryKeys.roles.detail(roleId),
     queryFn: async () => {
       const response = await api.get<RoleResponse>(`/api/staff/role/${roleId}`);
       return "data" in response.data ? response.data.data : response.data;

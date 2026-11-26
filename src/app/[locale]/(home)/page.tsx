@@ -16,6 +16,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import StatusOverview from "@/features/home/components/status-overview";
 
 const SECTIONS: { key: string; href: string; icon: LucideIcon; tone: string }[] = [
   { key: "establishments", href: "/establishments", icon: Building2, tone: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400" },
@@ -40,6 +41,8 @@ export default function HomePage() {
         <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </header>
+
+      <StatusOverview />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {SECTIONS.map(({ key, href, icon: Icon, tone }) => (

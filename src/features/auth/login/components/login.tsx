@@ -3,7 +3,7 @@
 import EmailForm from "@/features/auth/login/components/email-form";
 import PasswordForm from "@/features/auth/login/components/password-form";
 import ButtonForm from "@/features/auth/login/components/button-form";
-import { useLogin } from "../hook/useLogin";
+import { useLogin } from "../hooks/useLogin";
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

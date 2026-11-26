@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import HeaderGovernorate from "@/features/governorate/components/header/header";
-import useGetGovernorates from "@/features/governorate/hook/useGetGovernorates";
+import useGetGovernorates from "@/features/governorate/hooks/useGetGovernorates";
 import useGovernorateColumns from "@/features/governorate/column";
 import DataTable from "@/components/shared/data-table/data-table";
 import Loading from "@/app/[locale]/loading";

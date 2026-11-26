@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Organization } from "@/features/organization/types/organization";
-import { useDeleteOrganization } from "@/features/organization/hook/useOrganizations";
+import { useDeleteOrganization } from "@/features/organization/hooks/useOrganizations";
 
 interface DeleteOrganizationDialogProps {
   open: boolean;

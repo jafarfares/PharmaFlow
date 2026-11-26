@@ -33,8 +33,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import useGetOrderDetails from "@/features/order/hook/useGetOrderDetails";
-import useStatusLabel from "@/features/order/hook/useStatusLabel";
+import useGetOrderDetails from "@/features/order/hooks/useGetOrderDetails";
+import useStatusLabel from "@/features/order/hooks/useStatusLabel";
 import UpdateOrderDialog from "@/features/order/components/Dialog/update-order-dialog";
 import DeleteOrderDialog from "@/features/order/components/Dialog/delete-order-dialog";
 import {

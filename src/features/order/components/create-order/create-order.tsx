@@ -9,14 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import useCreateOrder from "@/features/order/hook/useCreateOrder";
+import useCreateOrder from "@/features/order/hooks/useCreateOrder";
 import {
   usePlacedByOptions,
   useSellerOptions,
-} from "@/features/order/hook/useOrderLookups";
-import { getApiErrorMessage } from "@/features/order/utils/order-utils";
+} from "@/features/order/hooks/useOrderLookups";
 import type { CreateOrderPayload } from "@/features/order/types/create-order";
 import type { SellerType } from "@/features/order/types/order-lookups";
+import { getApiErrorMessage } from "@/lib/notify";
 
 interface ItemForm {
   inventory_id: string;
@@ -300,7 +300,7 @@ export default function CreateOrderForm() {
 
         {createOrder.isError && (
           <p className="text-sm text-destructive">
-            {getApiErrorMessage(createOrder.error) ?? t("error")}
+            {getApiErrorMessage(createOrder.error, t("error"))}
           </p>
         )}
 

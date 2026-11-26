@@ -10,10 +10,11 @@ import {
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
-//import { AuthGuard } from "@/components/shared/auth/access-token";
 import AuthGuard from "@/components/shared/auth/access-token"
+// Static on purpose: reading `params` in generateMetadata() blocks prefetching
+// under cacheComponents. The title is language-neutral for that reason.
 export const metadata: Metadata = {
-  title: "Dashboard | لوحة التحكم",
+  title: "PharmaLink Dashboard",
   description: "Platform management dashboard",
 };
 

@@ -1,9 +1,10 @@
 
 import axios from "axios";
+import { env } from "@/lib/env";
 import { getAccessToken } from "@/lib/axios/token";
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BACKEND_API_URL,
+  baseURL: env.backendApiUrl,
   headers: {
    Accept: "application/json",
    "Content-Type": "application/json",

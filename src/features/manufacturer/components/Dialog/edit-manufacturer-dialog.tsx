@@ -1,8 +1,10 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +20,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Manufacturer } from "@/features/manufacturer/types/get-all-manufacturer";
-import useUpdateManufacturer from "@/features/manufacturer/hook/useUpdateManufacturer";
+import useUpdateManufacturer from "@/features/manufacturer/hooks/useUpdateManufacturer";
 
 interface EditManufacturerDialogProps {
   open: boolean;
@@ -32,54 +34,66 @@ export default function EditManufacturerDialog({
   manufacturer,
 }: EditManufacturerDialogProps) {
   const t = useTranslations("Manufacturer.editDialog");
+  const tv = useTranslations("Validation");
 
-  const [name, setName] = useState("");
-  const [country, setCountry] = useState("");
   const [file, setFile] = useState<File | undefined>();
 
-  const {
-    mutate: updateManufacturer,
-    isPending,
-  } = useUpdateManufacturer(manufacturer?.id ?? 0);
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().trim().min(1, tv("required")),
+        country: z.string().trim().min(1, tv("required")),
+      }),
+    [tv],
+  );
+  type FormValues = z.infer<typeof schema>;
 
-  // تعبئة النموذج عند فتح Dialog أو تغيير الشركة المختارة
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", country: "" },
+  });
+
+  const { mutate: updateManufacturer, isPending } = useUpdateManufacturer(
+    manufacturer?.id ?? 0,
+  );
+
+  // Populate the form when the dialog opens or the selected manufacturer changes.
   useEffect(() => {
     if (open && manufacturer) {
-      setName(manufacturer.name);
-      setCountry(manufacturer.country);
-      setFile(undefined);
+      reset({ name: manufacturer.name, country: manufacturer.country });
     }
-  }, [open, manufacturer]);
+  }, [open, manufacturer, reset]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
+  const onSubmit = handleSubmit((values) => {
     if (!manufacturer) return;
 
     updateManufacturer(
+      { name: values.name, country: values.country, path: file },
       {
-        name: name.trim(),
-        country: country.trim(),
-        path: file,
-      },
-      {
-      onSettled: () => {
+        onSuccess: () => {
+          setFile(undefined);
           onOpenChange(false);
         },
-      }
+      },
     );
-  };
+  });
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (isPending) return;
 
+    if (!nextOpen) setFile(undefined);
     onOpenChange(nextOpen);
   };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={onSubmit} noValidate>
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription>
@@ -92,41 +106,43 @@ export default function EditManufacturerDialog({
           <div className="space-y-5 py-6">
             {/* Manufacturer name */}
             <div className="space-y-2">
-              <Label htmlFor="manufacturer-name">
-                {t("name")}
-              </Label>
+              <Label htmlFor="manufacturer-name">{t("name")}</Label>
 
               <Input
                 id="manufacturer-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
                 placeholder={t("namePlaceholder")}
                 disabled={isPending}
-                required
+                aria-invalid={!!errors.name}
+                {...register("name")}
               />
+              {errors.name && (
+                <p className="text-sm text-destructive">
+                  {errors.name.message}
+                </p>
+              )}
             </div>
 
             {/* Country */}
             <div className="space-y-2">
-              <Label htmlFor="manufacturer-country">
-                {t("country")}
-              </Label>
+              <Label htmlFor="manufacturer-country">{t("country")}</Label>
 
               <Input
                 id="manufacturer-country"
-                value={country}
-                onChange={(event) => setCountry(event.target.value)}
                 placeholder={t("countryPlaceholder")}
                 disabled={isPending}
-                required
+                aria-invalid={!!errors.country}
+                {...register("country")}
               />
+              {errors.country && (
+                <p className="text-sm text-destructive">
+                  {errors.country.message}
+                </p>
+              )}
             </div>
 
             {/* Image */}
             <div className="space-y-2">
-              <Label htmlFor="manufacturer-image">
-                {t("image")}
-              </Label>
+              <Label htmlFor="manufacturer-image">{t("image")}</Label>
 
               <Input
                 id="manufacturer-image"
@@ -138,9 +154,7 @@ export default function EditManufacturerDialog({
                 }}
               />
 
-              <p className="text-xs text-muted-foreground">
-                {t("imageHint")}
-              </p>
+              <p className="text-xs text-muted-foreground">{t("imageHint")}</p>
 
               {file && (
                 <p className="text-sm text-muted-foreground">
@@ -160,15 +174,7 @@ export default function EditManufacturerDialog({
               {t("cancel")}
             </Button>
 
-            <Button
-              type="submit"
-              disabled={
-                isPending ||
-                !manufacturer ||
-                !name.trim() ||
-                !country.trim()
-              }
-            >
+            <Button type="submit" disabled={isPending || !manufacturer}>
               {isPending ? t("saving") : t("save")}
             </Button>
           </DialogFooter>

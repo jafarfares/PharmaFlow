@@ -1,12 +1,13 @@
 "use client";
 
+import useDebouncedValue from "@/hooks/use-debounced-value";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import HeaderManufacturer from "@/features/manufacturer/components/header/header";
 import Search from "@/features/manufacturer/components/search&create/search";
 
-import useGetManufacturer from "@/features/manufacturer/hook/useGetManufacturer";
+import useGetManufacturer from "@/features/manufacturer/hooks/useGetManufacturer";
 import useManufacturerColumns from "@/features/manufacturer/column";
 import EditManufacturerDialog from "./components/Dialog/edit-manufacturer-dialog";
 import DataTable from "@/components/shared/data-table/data-table";
@@ -22,6 +23,7 @@ export default function Manufacturer() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search.trim());
 
   const [createOpen, setCreateOpen] = useState(false);
 
@@ -31,7 +33,7 @@ export default function Manufacturer() {
   const [manufacturerToEdit, setManufacturerToEdit] =
     useState<ManufacturerType | null>(null);
 
-  const { data, isLoading, isError } = useGetManufacturer(page, pageSize);
+  const { data, isLoading, isError } = useGetManufacturer(page, pageSize, debouncedSearch);
 
   const t = useTranslations("Manufacturer");
 
@@ -68,7 +70,10 @@ export default function Manufacturer() {
       <Search
         onAdd={() => setCreateOpen(true)}
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
       />
 
       <CreateManufacturerDialog

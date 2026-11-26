@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Slider } from "@/features/slider/types/get-all-sliders";
-import useDeleteSlider from "@/features/slider/hook/useDeleteSlider";
+import useDeleteSlider from "@/features/slider/hooks/useDeleteSlider";
 
 interface DeleteSliderDialogProps {
   open: boolean;

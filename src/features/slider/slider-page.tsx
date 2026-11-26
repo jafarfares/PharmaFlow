@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import HeaderSlider from "@/features/slider/components/header/header";
 import SliderFormDialog from "@/features/slider/components/Dialog/slider-form-dialog";
 import DeleteSliderDialog from "@/features/slider/components/Dialog/delete-slider-dialog";
-import useGetSliders from "@/features/slider/hook/useGetSliders";
+import useGetSliders from "@/features/slider/hooks/useGetSliders";
 import useSliderColumns from "@/features/slider/column";
 import DataTable from "@/components/shared/data-table/data-table";
 import Loading from "@/app/[locale]/loading";

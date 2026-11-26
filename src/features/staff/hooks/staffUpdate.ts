@@ -5,6 +5,7 @@ import type { Staff, StaffResponse } from "@/features/staff/types/staff.type";
 import { useTranslations } from "next-intl";
 import { getApiErrorMessage, notifyError, notifySuccess } from "@/lib/notify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/query-keys";
 export default function useStaffUpdate() {
   const queryClient = useQueryClient();
   const t = useTranslations("Toasts");
@@ -34,7 +35,7 @@ export default function useStaffUpdate() {
       );
 
       await queryClient.invalidateQueries({
-        queryKey: ["staff"],
+        queryKey: queryKeys.staff.all,
         exact: true,
       });
       notifySuccess(t("staffUpdated"));

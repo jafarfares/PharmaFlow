@@ -1,4 +1,4 @@
-import Categories from "@/features/categories/categries-page"
+import Categories from "@/features/categories/categories-page"
 
 export default function CategoriesPage(){
     return(

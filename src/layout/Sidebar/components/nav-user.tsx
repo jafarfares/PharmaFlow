@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import ConfirmDeleteDialog from "@/components/shared/confirm-dialog";
 import { LogOut } from "lucide-react";
-import { useProfile } from "@/features/auth/profile/hook/useProfile";
-import { useLogout } from "@/features/auth/logout/hook/useLogout";
+import { useProfile } from "@/features/auth/profile/hooks/useProfile";
+import { useLogout } from "@/features/auth/logout/hooks/useLogout";
 
 import {
   Avatar,

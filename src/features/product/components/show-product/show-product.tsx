@@ -2,7 +2,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import useShowProduct from "@/features/product/hook/useShowProduct";
+import useShowProduct from "@/features/product/hooks/useShowProduct";
 import Loading from "@/app/[locale]/loading";
 import Error from "@/app/[locale]/error"
 import {

@@ -22,7 +22,15 @@
   "Home": {
     "hello": "hello",
     "title": "Home",
-    "subtitle": "Quick access to every section of the platform."
+    "subtitle": "Quick access to every section of the platform.",
+    "stats": {
+      "title": "Overview",
+      "products": "Products",
+      "categories": "Categories",
+      "manufacturers": "Manufacturers",
+      "notifications": "Notifications sent",
+      "unread": "Unread notifications"
+    }
   },
   "Common": {
     "welcome": "Welcome",
@@ -441,6 +449,35 @@
     "Notifications": "Notifications",
     "Manage all notifications": "Manage all notifications",
     "My Notifications": "My Notifications",
+    "Create Notification": "Create Notification",
+    "create": {
+      "success": "Notification sent successfully.",
+      "error": "Notification could not be sent."
+    },
+    "createDialog": {
+      "title": "Create Notification",
+      "description": "Send a notification to a group of users.",
+      "fields": {
+        "title": "Title",
+        "body": "Message",
+        "type": "Type",
+        "data": "Additional data (optional)",
+        "dataHint": "One item per line",
+        "isBroadcast": "Broadcast to a whole audience",
+        "broadcastTo": "Audience",
+        "broadcastToPlaceholder": "Select audience"
+      },
+      "errors": {
+        "title": "Title is required.",
+        "body": "Message is required.",
+        "type": "Type is required.",
+        "broadcastTo": "Please select an audience."
+      },
+      "usersUnavailable": "Sending to specific users is not available yet: no users API is available to select valid user IDs.",
+      "cancel": "Cancel",
+      "send": "Send",
+      "sending": "Sending..."
+    },
     "Failed to load notifications": "Failed to load notifications",
     "unreadSummary": "{count, plural, =0 {You have no unread notifications} one {You have 1 unread notification} other {You have # unread notifications}}",
     "bellLabelUnread": "{count} unread notifications",
@@ -820,6 +857,57 @@
       "emailInvalid": "Invalid email address",
       "passwordMin": "Password must be at least 6 characters"
     }
+  },
+  "RoleCreateForm": {
+    "title": "Create New Role",
+    "subtitle": "Create a new role and define the permissions it can access.",
+    "basicInfo": "Basic Information",
+    "basicDescription": "Enter the role name and its organization.",
+    "roleName": "Role Name",
+    "roleNamePlaceholder": "e.g. Pharmacy Manager",
+    "organizationType": "Organization Type",
+    "organizationId": "Organization ID",
+    "admin": "Administrator Access",
+    "adminDescription": "Determine whether this role has administrator access.",
+    "permissions": "Permissions",
+    "permissionsDescription": "Choose the permissions you want to assign to this role.",
+    "selectAll": "Select All",
+    "selected": "Selected",
+    "noPermissions": "No permissions are currently available.",
+    "cancel": "Cancel",
+    "create": "Create Role",
+    "creating": "Creating...",
+    "pharmacy": "Pharmacy",
+    "failed": "Failed to create role. Please try again.",
+    "management": "Role Management",
+    "back": "Back",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "CategoryDetails": {
+    "title": "Category details",
+    "description": "Category information and its image.",
+    "image": "Image",
+    "noImage": "No image available",
+    "information": "Category information",
+    "id": "ID",
+    "name": "Name",
+    "mediaCount": "Media count",
+    "createdAt": "Created at",
+    "updatedAt": "Updated at"
+  },
+  "CategoryDelete": {
+    "success": "Category deleted successfully.",
+    "error": "Category could not be deleted.",
+    "title": "Confirm deletion",
+    "description": "Are you sure you want to delete \"{name}\"?",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "delete": "Delete"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "imageRequired": "Please choose an image."
   },
   "CategoryDialogs": {
     "failedToCreateCategoryPleaseTry": "Failed to create category. Please try again.",

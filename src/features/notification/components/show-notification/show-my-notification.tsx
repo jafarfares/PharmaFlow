@@ -7,8 +7,8 @@ import { ArrowLeft, ArrowRight, Bell, CheckCheck, Trash2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import useGetNotificationDetails from "@/features/notification/hook/useGetNotificationDetails";
-import useMarkNotificationAsRead from "@/features/notification/hook/useMarkNotificationAsRead";
+import useGetNotificationDetails from "@/features/notification/hooks/useGetNotificationDetails";
+import useMarkNotificationAsRead from "@/features/notification/hooks/useMarkNotificationAsRead";
 import DeleteNotificationDialog from "@/features/notification/components/Dialog/delete-notification-dialog";
 
 interface MyNotificationDetailsProps {

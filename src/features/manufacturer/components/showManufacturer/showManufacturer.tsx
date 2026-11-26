@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import useShowManufacturer from "@/features/manufacturer/hook/useShowManufacturer";
+import useShowManufacturer from "@/features/manufacturer/hooks/useShowManufacturer";
 
 interface ManufacturerDetailsProps {
   id: number;

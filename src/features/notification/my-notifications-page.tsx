@@ -10,10 +10,10 @@ import DataTable from "@/components/shared/data-table/data-table";
 import Loading from "@/app/[locale]/loading";
 import StaffError from "@/app/[locale]/error";
 
-import useGetMyNotifications from "@/features/notification/hook/useGetMyNotifications";
-import useGetUnreadNotificationCount from "@/features/notification/hook/useGetUnreadNotificationCount";
-import useMarkNotificationAsRead from "@/features/notification/hook/useMarkNotificationAsRead";
-import useMarkAllNotificationsAsRead from "@/features/notification/hook/useMarkAllNotificationsAsRead";
+import useGetMyNotifications from "@/features/notification/hooks/useGetMyNotifications";
+import useGetUnreadNotificationCount from "@/features/notification/hooks/useGetUnreadNotificationCount";
+import useMarkNotificationAsRead from "@/features/notification/hooks/useMarkNotificationAsRead";
+import useMarkAllNotificationsAsRead from "@/features/notification/hooks/useMarkAllNotificationsAsRead";
 import useMyNotificationColumns from "@/features/notification/my-column";
 import DeleteNotificationDialog from "@/features/notification/components/Dialog/delete-notification-dialog";
 import type { MyNotification } from "@/features/notification/types/notification";

@@ -5,6 +5,7 @@ import DeleteRole, {
 import { useTranslations } from "next-intl";
 import { getApiErrorMessage, notifyError, notifySuccess } from "@/lib/notify";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/query-keys";
 
 export function useDeleteRole() {
   const queryClient = useQueryClient();
@@ -15,7 +16,7 @@ export function useDeleteRole() {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["roles"],
+        queryKey: queryKeys.roles.all,
       });
       notifySuccess(t("roleDeleted"));
     },

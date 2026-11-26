@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Organization } from "@/features/organization/types/organization";
-import { useReviewOrganization } from "@/features/organization/hook/useOrganizations";
+import { useReviewOrganization } from "@/features/organization/hooks/useOrganizations";
 import { ORGANIZATION_STATUS_VALUES } from "@/features/organization/utils/organization-utils";
 
 interface ReviewOrganizationDialogProps {

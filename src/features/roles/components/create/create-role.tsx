@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import {
   createRoleSchema,
@@ -55,43 +55,37 @@ export default function CreateRole({
   isPending = false,
 }: CreateRoleProps) {
   const locale = useLocale();
+  const t = useTranslations("RoleCreateForm");
   const isArabic = locale.startsWith("ar");
 
   const [error, setError] = useState("");
 
   // Translations
   const content = {
-    title: isArabic ? "إنشاء دور جديد" : "Create New Role",
-    subtitle: isArabic
-      ? "أنشئ دوراً جديداً وحدد الصلاحيات التي يمكنه الوصول إليها."
-      : "Create a new role and define the permissions it can access.",
-    basicInfo: isArabic ? "المعلومات الأساسية" : "Basic Information",
-    basicDescription: isArabic
-      ? "أدخل اسم الدور وحدد المؤسسة التابعة له."
-      : "Enter the role name and its organization.",
-    roleName: isArabic ? "اسم الدور" : "Role Name",
-    roleNamePlaceholder: isArabic
-      ? "مثال: مدير الصيدلية"
-      : "e.g. Pharmacy Manager",
-    organizationType: isArabic ? "نوع المؤسسة" : "Organization Type",
-    organizationId: isArabic ? "رقم المؤسسة" : "Organization ID",
-    admin: isArabic ? "صلاحيات المدير" : "Administrator Access",
-    adminDescription: isArabic
-      ? "حدد ما إذا كان هذا الدور يمتلك صلاحيات المدير."
-      : "Determine whether this role has administrator access.",
-    permissions: isArabic ? "الصلاحيات" : "Permissions",
-    permissionsDescription: isArabic
-      ? "اختر الصلاحيات التي تريد منحها لهذا الدور."
-      : "Choose the permissions you want to assign to this role.",
-    selectAll: isArabic ? "تحديد الكل" : "Select All",
-    selected: isArabic ? "تم تحديد" : "Selected",
-    noPermissions: isArabic
-      ? "لا توجد صلاحيات متاحة حالياً."
-      : "No permissions are currently available.",
-    cancel: isArabic ? "إلغاء" : "Cancel",
-    create: isArabic ? "إنشاء الدور" : "Create Role",
-    creating: isArabic ? "جاري الإنشاء..." : "Creating...",
-    pharmacy: isArabic ? "صيدلية" : "Pharmacy",
+    title: t("title"),
+    subtitle: t("subtitle"),
+    basicInfo: t("basicInfo"),
+    basicDescription: t("basicDescription"),
+    roleName: t("roleName"),
+    roleNamePlaceholder: t("roleNamePlaceholder"),
+    organizationType: t("organizationType"),
+    organizationId: t("organizationId"),
+    admin: t("admin"),
+    adminDescription: t("adminDescription"),
+    permissions: t("permissions"),
+    permissionsDescription: t("permissionsDescription"),
+    selectAll: t("selectAll"),
+    selected: t("selected"),
+    noPermissions: t("noPermissions"),
+    cancel: t("cancel"),
+    create: t("create"),
+    creating: t("creating"),
+    pharmacy: t("pharmacy"),
+    failed: t("failed"),
+    management: t("management"),
+    back: t("back"),
+    enabled: t("enabled"),
+    disabled: t("disabled"),
   };
 
   // React Hook Form
@@ -160,9 +154,7 @@ export default function CreateRole({
       await onSubmit(values);
     } catch {
       setError(
-        isArabic
-          ? "حدث خطأ أثناء إنشاء الدور. حاول مرة أخرى."
-          : "Failed to create role. Please try again.",
+        content.failed,
       );
     }
   });
@@ -180,7 +172,7 @@ export default function CreateRole({
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <ShieldCheck className="size-4" />
             <span>
-              {isArabic ? "إدارة الأدوار" : "Role Management"}
+              {content.management}
             </span>
           </div>
 
@@ -200,7 +192,7 @@ export default function CreateRole({
           className="w-full gap-2 sm:w-auto"
         >
           <BackIcon className="size-4" />
-          {isArabic ? "رجوع" : "Back"}
+          {content.back}
         </Button>
       </div>
 
@@ -311,12 +303,8 @@ export default function CreateRole({
             <div className="flex items-center gap-3">
               <Label htmlFor="is-admin" className="cursor-pointer">
                 {isAdmin
-                  ? isArabic
-                    ? "مفعّل"
-                    : "Enabled"
-                  : isArabic
-                    ? "معطّل"
-                    : "Disabled"}
+                  ? content.enabled
+                  : content.disabled}
               </Label>
 
               <Controller

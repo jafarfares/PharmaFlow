@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CategoryDetails } from "@/features/categories/types/show-categories-type";
 import FullPageLoader from "@/components/shared/Loading/FullPageLoader";
 import ErrorView from "@/components/shared/error/Error";
-import useShowCategories from "@/features/categories/hook/useShowCategories";
+import useShowCategories from "@/features/categories/hooks/useShowCategories";
 
 interface CategoryDetailsProps {
   id: number;
@@ -29,34 +29,21 @@ export default function CategoryDetailsContainer({ id }: CategoryDetailsProps) {
 
 function CategoryDetailsView({ category }: { category: CategoryDetails }) {
   const locale = useLocale();
-  const isArabic = locale === "ar";
+  const tDetails = useTranslations("CategoryDetails");
   const media = Array.isArray(category.media) ? category.media : [];
   const primaryImage = media.find((item) => item.is_primary) ?? media[0];
-  const labels = isArabic
-    ? {
-        title: "\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u062A\u0635\u0646\u064A\u0641",
-        description: "\u0639\u0631\u0636 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u0635\u0646\u064A\u0641 \u0648\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0631\u062A\u0628\u0637\u0629 \u0628\u0647.",
-        image: "\u0627\u0644\u0635\u0648\u0631\u0629",
-        noImage: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631\u0629",
-        information: "\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u062A\u0635\u0646\u064A\u0641",
-        id: "\u0627\u0644\u0645\u0639\u0631\u0641",
-        name: "\u0627\u0644\u0627\u0633\u0645",
-        mediaCount: "\u0639\u062F\u062F \u0627\u0644\u0648\u0633\u0627\u0626\u0637",
-        createdAt: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0634\u0627\u0621",
-        updatedAt: "\u0622\u062E\u0631 \u062A\u062D\u062F\u064A\u062B",
-      }
-    : {
-        title: "Category details",
-        description: "Category information and its image.",
-        image: "Image",
-        noImage: "No image available",
-        information: "Category information",
-        id: "ID",
-        name: "Name",
-        mediaCount: "Media count",
-        createdAt: "Created at",
-        updatedAt: "Updated at",
-      };
+  const labels = {
+    title: tDetails("title"),
+    description: tDetails("description"),
+    image: tDetails("image"),
+    noImage: tDetails("noImage"),
+    information: tDetails("information"),
+    id: tDetails("id"),
+    name: tDetails("name"),
+    mediaCount: tDetails("mediaCount"),
+    createdAt: tDetails("createdAt"),
+    updatedAt: tDetails("updatedAt"),
+  };
 
   const formatDate = (value: string) => {
     const date = new Date(value);

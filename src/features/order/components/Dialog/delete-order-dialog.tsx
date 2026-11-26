@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Order } from "@/features/order/types/order";
-import useDeleteOrder from "@/features/order/hook/useDeleteOrder";
+import useDeleteOrder from "@/features/order/hooks/useDeleteOrder";
 
 interface DeleteOrderDialogProps {
   open: boolean;

@@ -14,7 +14,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import useShowSlider from "@/features/slider/hook/useShowSlider";
+import useShowSlider from "@/features/slider/hooks/useShowSlider";
 import {
   resolveMediaCandidates,
   resolveMediaUrl,

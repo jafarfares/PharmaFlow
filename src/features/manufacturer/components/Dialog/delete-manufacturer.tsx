@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Manufacturer } from "@/features/manufacturer/types/get-all-manufacturer";
-import useDeleteManufacturer from "@/features/manufacturer/hook/useDeleteManufacturer";
+import useDeleteManufacturer from "@/features/manufacturer/hooks/useDeleteManufacturer";
 
 interface DeleteManufacturerDialogProps {
   open: boolean;

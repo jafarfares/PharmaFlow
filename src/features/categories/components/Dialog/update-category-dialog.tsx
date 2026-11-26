@@ -1,19 +1,21 @@
 "use client";
 
+import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-import useUpdateCategories from "@/features/categories/hook/useUpdateCategories";
+import useUpdateCategories from "@/features/categories/hooks/useUpdateCategories";
 
 interface Category {
   id: number;
@@ -32,91 +34,90 @@ export default function UpdateCategoryDialog({
   category,
 }: UpdateCategoryDialogProps) {
   const t = useTranslations("CategoryDialogs");
-  const [name, setName] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const tv = useTranslations("Validation");
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().trim().min(1, tv("required")),
+        image: z.custom<File | undefined>().optional(),
+      }),
+    [tv],
+  );
+  type FormValues = z.infer<typeof schema>;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "" },
+  });
 
   const { mutate, isPending } = useUpdateCategories();
 
-  const closeAndReset = () => {
-    onOpenChange(false);
-    setName("");
-    setFile(null);
+  // Populate the form whenever the dialog opens for a category.
+  useEffect(() => {
+    if (open && category) reset({ name: category.name, image: undefined });
+  }, [open, category, reset]);
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (isPending) return;
+    onOpenChange(nextOpen);
   };
 
-  // Populate form when category changes
-  useEffect(() => {
-    if (open && category) {
-      setName(category.name);
-      setFile(null);
-    }
-  }, [open, category]);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (!category || !name.trim()) return;
+  const onSubmit = handleSubmit((values) => {
+    if (!category) return;
 
     mutate(
       {
         id: category.id,
         data: {
-          name: name.trim(),
-          ...(file ? { path: file } : {}),
+          name: values.name,
+          ...(values.image ? { path: values.image } : {}),
         },
       },
-      {
-        onSuccess: () => {
-          closeAndReset();
-        },
-        onError: () => closeAndReset(),
-      }
+      { onSuccess: () => onOpenChange(false) },
     );
-  };
+  });
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("updateCategory")}</DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
           <div className="space-y-2">
-            <label htmlFor="update-category-name">
-              {t("categoryName")}
-            </label>
-
+            <label htmlFor="update-category-name">{t("categoryName")}</label>
             <Input
               id="update-category-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
+              aria-invalid={!!errors.name}
+              {...register("name")}
             />
+            {errors.name && (
+              <p className="text-sm text-destructive">{errors.name.message}</p>
+            )}
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="update-category-image">
-              {t("categoryImage")}
-            </label>
-
+            <label htmlFor="update-category-image">{t("categoryImage")}</label>
             <Input
               id="update-category-image"
               type="file"
               accept="image/*"
-              onChange={(e) =>
-                setFile(e.target.files?.[0] ?? null)
-              }
+              onChange={(e) => setValue("image", e.target.files?.[0])}
             />
-
             <p className="text-sm text-muted-foreground">
               {t("leaveEmptyToKeepTheExisting")}
             </p>
           </div>
 
-          <Button
-            type="submit"
-            disabled={isPending || !name.trim() || !category}
-          >
+          <Button type="submit" disabled={isPending || !category}>
             {isPending ? t("updating") : t("update")}
           </Button>
         </form>

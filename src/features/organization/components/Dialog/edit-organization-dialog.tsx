@@ -22,7 +22,7 @@ import type {
 import {
   useGovernorateOptions,
   useUpdateOrganization,
-} from "@/features/organization/hook/useOrganizations";
+} from "@/features/organization/hooks/useOrganizations";
 
 interface EditOrganizationDialogProps {
   open: boolean;

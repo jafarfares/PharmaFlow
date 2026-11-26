@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import axios from "axios";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,7 @@ import {
   type StaffUpdateType,
 } from "@/features/staff/api/Update/types/staff.schema";
 import useStaffUpdate from "@/features/staff/hooks/staffUpdate";
+import { getApiErrorMessage } from "@/lib/notify";
 
 interface StaffEditFormProps {
   staff: Staff;
@@ -44,13 +44,9 @@ export default function StaffEditForm({ staff }: StaffEditFormProps) {
     });
     setValidationError("");
   }, [staff]);
-  const updateErrorMessage = axios.isAxiosError<{ message?: string }>(
-    updateStaff.error,
-  )
-    ? updateStaff.error.response?.data?.message ?? updateStaff.error.message
-    : updateStaff.error instanceof Error
-      ? updateStaff.error.message
-      : t("updateFailed");
+  const updateErrorMessage = updateStaff.error
+    ? getApiErrorMessage(updateStaff.error, t("updateFailed"))
+    : "";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

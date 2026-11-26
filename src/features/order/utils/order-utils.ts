@@ -1,4 +1,3 @@
-import axios from "axios";
 import type { Order } from "@/features/order/types/order";
 
 // OrderStatusEnum in the spec is integer 1..7 with no documented meaning.
@@ -10,14 +9,6 @@ export function getOrderTotal(order: Order): number | null {
   return order.items.reduce((sum, item) => sum + Number(item.subtotal), 0);
 }
 
-export function getApiErrorMessage(error: unknown): string | undefined {
-  if (!axios.isAxiosError(error)) return undefined;
-  const data = error.response?.data as
-    | { message?: string; errors?: Record<string, string[]> }
-    | undefined;
-  const first = data?.errors ? Object.values(data.errors)[0]?.[0] : undefined;
-  return first ?? data?.message;
-}
 
 export function formatOrderDate(value: string, locale: string) {
   const date = new Date(value);

@@ -9,14 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
-import axios from "axios";
-
 import {
   StaffCreateSchema,
   type StaffCreateType,
 } from "@/features/staff/api/Create/types/StaffCreateSchema";
 
 import { useCreateStaff } from "@/features/staff/hooks/useCreateStaff";
+import { getApiErrorMessage } from "@/lib/notify";
 
 export default function CreateStaffForm() {
   const router = useRouter();
@@ -24,7 +23,7 @@ export default function CreateStaffForm() {
   const t = useTranslations("Staff");
 
   const createStaff = useCreateStaff();
-  const createErrorMessage = getCreateErrorMessage(createStaff.error, t("createFailed"));
+  const createErrorMessage = getApiErrorMessage(createStaff.error, t("createFailed"));
 
   const {
     register,
@@ -131,44 +130,3 @@ export default function CreateStaffForm() {
   );
 }
 
-function getCreateErrorMessage(error: unknown, fallback: string): string {
-  if (!axios.isAxiosError(error)) {
-    return error instanceof Error ? error.message : fallback;
-  }
-
-  const data: unknown = error.response?.data;
-  if (typeof data === "string") return data;
-
-  if (data && typeof data === "object") {
-    const body = data as {
-      message?: unknown;
-      detail?: unknown;
-      errors?: Record<string, unknown>;
-    };
-    const detail = body.detail ?? body.message;
-    if (typeof detail === "string") return detail;
-    if (Array.isArray(detail)) {
-      const messages = detail
-        .map((item) => {
-          if (typeof item === "string") return item;
-          if (item && typeof item === "object" && "msg" in item) {
-            return String(item.msg);
-          }
-          return "";
-        })
-        .filter(Boolean);
-      if (messages.length) return messages.join("; ");
-    }
-    if (body.errors) {
-      const messages = Object.entries(body.errors)
-        .flatMap(([field, value]) =>
-          (Array.isArray(value) ? value : [value]).map(
-            (message) => `${field}: ${String(message)}`,
-          ),
-        );
-      if (messages.length) return messages.join("; ");
-    }
-  }
-
-  return error.message || fallback;
-}

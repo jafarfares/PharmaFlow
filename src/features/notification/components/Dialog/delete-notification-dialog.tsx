@@ -12,8 +12,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import useDeleteNotification from "@/features/notification/hook/useDeleteNotification";
-import useDeleteMyNotification from "@/features/notification/hook/useDeleteMyNotification";
+import useDeleteNotification from "@/features/notification/hooks/useDeleteNotification";
+import useDeleteMyNotification from "@/features/notification/hooks/useDeleteMyNotification";
 
 interface DeleteNotificationDialogProps {
   open: boolean;

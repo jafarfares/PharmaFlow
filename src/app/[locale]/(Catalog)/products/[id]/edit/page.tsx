@@ -3,17 +3,17 @@
 
 import { useParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
-import axios from "axios";
 import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 
 import UpdateProductForms from "@/features/product/components/update-product/update-product";
 
-import useShowProduct from "@/features/product/hook/useShowProduct";
-import useProductLookups from "@/features/product/hook/useProductLookups";
-import useUpdateProduct from "@/features/product/hook/useUpdateProduct";
+import useShowProduct from "@/features/product/hooks/useShowProduct";
+import useProductLookups from "@/features/product/hooks/useProductLookups";
+import useUpdateProduct from "@/features/product/hooks/useUpdateProduct";
 
 import StaffError from "@/app/[locale]/error";
+import { getApiErrorMessage } from "@/lib/notify";
 
 export default function UpdatePage() {
   const tl = useTranslations("ProductsPage");
@@ -106,29 +106,3 @@ export default function UpdatePage() {
   );
 }
 
-function getUpdateProductErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError(error)) {
-    const responseData: unknown = error.response?.data;
-    if (responseData && typeof responseData === "object") {
-      const data = responseData as {
-        message?: unknown;
-        errors?: Record<string, unknown>;
-      };
-
-      if (typeof data.message === "string") return data.message;
-
-      if (data.errors && typeof data.errors === "object") {
-        for (const value of Object.values(data.errors)) {
-          if (typeof value === "string") return value;
-          if (Array.isArray(value) && typeof value[0] === "string") {
-            return value[0];
-          }
-        }
-      }
-    }
-  }
-
-  return error instanceof Error
-    ? error.message
-    : fallback;
-}

@@ -1,21 +1,21 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toast";
-import axios from "axios";
 
-import useCreateCategories from "@/features/categories/hook/useCreateCategories";
+import useCreateCategories from "@/features/categories/hooks/useCreateCategories";
 
 interface CreateCategoryDialogProps {
   open: boolean;
@@ -27,79 +27,69 @@ export default function CreateCategoryDialog({
   onOpenChange,
 }: CreateCategoryDialogProps) {
   const t = useTranslations("CategoryDialogs");
-  const [name, setName] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const tv = useTranslations("Validation");
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().trim().min(1, tv("required")),
+        image: z.custom<File>((value) => value instanceof File, tv("imageRequired")),
+      }),
+    [tv],
+  );
+  type FormValues = z.infer<typeof schema>;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "" },
+  });
 
   const { mutate, isPending } = useCreateCategories();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (!file || !name.trim()) return;
-
-    onOpenChange(false);
-
-    mutate(
-      { name: name.trim(), path: file },
-      {
-        onSuccess: () => {
-          toast.add({
-            type: "success",
-            description: t("categoryCreatedSuccessfully"),
-            priority: "high",
-          });
-          onOpenChange(false);
-          setName("");
-          setFile(null);
-        },
-        onError: (error: unknown) => {
-          const responseData = axios.isAxiosError(error)
-            ? error.response?.data
-            : undefined;
-          const serverMessage =
-            responseData && typeof responseData === "object" && "message" in responseData
-              ? responseData.message
-              : undefined;
-          const validationErrors =
-            responseData && typeof responseData === "object" && "errors" in responseData
-              ? responseData.errors
-              : undefined;
-          const firstValidationError =
-            validationErrors && typeof validationErrors === "object"
-              ? Object.values(validationErrors).flat()[0]
-              : undefined;
-          const description =
-            (typeof firstValidationError === "string" && firstValidationError) ||
-            (typeof serverMessage === "string" && serverMessage) ||
-            (error instanceof Error && error.message) ||
-            t("failedToCreateCategoryPleaseTry");
-
-          toast.add({
-            type: "error",
-            description,
-            priority: "high",
-          });
-        },
-      }
-    );
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (isPending) return;
+    if (!nextOpen) reset();
+    onOpenChange(nextOpen);
   };
 
+  // The dialog closes and resets only after the server accepts the request,
+  // so a failed request keeps the user's input on screen.
+  const onSubmit = handleSubmit((values) => {
+    mutate(
+      { name: values.name, path: values.image },
+      {
+        onSuccess: () => {
+          reset();
+          onOpenChange(false);
+        },
+      },
+    );
+  });
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("createCategory")}</DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
           <div className="space-y-2">
             <label htmlFor="category-name">{t("categoryName")}</label>
             <Input
               id="category-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
+              aria-invalid={!!errors.name}
+              {...register("name")}
             />
+            {errors.name && (
+              <p className="text-sm text-destructive">{errors.name.message}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -108,14 +98,19 @@ export default function CreateCategoryDialog({
               id="category-image"
               type="file"
               accept="image/*"
+              aria-invalid={!!errors.image}
               onChange={(e) =>
-                setFile(e.target.files?.[0] ?? null)
+                setValue("image", e.target.files?.[0] as File, {
+                  shouldValidate: true,
+                })
               }
-              required
             />
+            {errors.image && (
+              <p className="text-sm text-destructive">{errors.image.message}</p>
+            )}
           </div>
 
-          <Button type="submit" disabled={isPending || !name.trim() || !file}>
+          <Button type="submit" disabled={isPending}>
             {isPending ? t("creating") : t("create")}
           </Button>
         </form>

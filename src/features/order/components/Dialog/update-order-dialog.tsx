@@ -17,7 +17,7 @@ import {
 
 import type { Order } from "@/features/order/types/order";
 import type { UpdateOrderPayload } from "@/features/order/types/update-order";
-import useUpdateOrder from "@/features/order/hook/useUpdateOrder";
+import useUpdateOrder from "@/features/order/hooks/useUpdateOrder";
 import { ORDER_STATUS_VALUES } from "@/features/order/utils/order-utils";
 
 interface UpdateOrderDialogProps {

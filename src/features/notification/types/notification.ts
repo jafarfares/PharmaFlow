@@ -52,6 +52,21 @@ export interface Notification {
   updated_at: string | null;
 }
 
+export interface CreateNotificationPayload {
+  title: string;
+  body: string;
+  type: string;
+  data?: string[];
+  is_broadcast: boolean;
+  broadcast_to?: NotificationBroadcastTo;
+  user_ids?: number[];
+}
+
+export interface CreateNotificationResponse {
+  message?: string;
+  data?: Notification;
+}
+
 export interface NotificationsResponse {
   data: Notification[];
   links: PaginationLinks;

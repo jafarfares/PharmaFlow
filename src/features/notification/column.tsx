@@ -5,7 +5,6 @@ import { Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { dataTableFeatures } from "@/components/shared/data-table/data-table-features";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import ToneBadge from "@/components/shared/tone-badge";

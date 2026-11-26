@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import useGetUnreadNotificationCount from "@/features/notification/hook/useGetUnreadNotificationCount";
+import useGetUnreadNotificationCount from "@/features/notification/hooks/useGetUnreadNotificationCount";
 
 export default function NotificationBell() {
   const t = useTranslations("Notifications");

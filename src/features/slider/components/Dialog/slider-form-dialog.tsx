@@ -16,8 +16,8 @@ import {
 } from "@/components/ui/dialog";
 
 import type { Slider } from "@/features/slider/types/get-all-sliders";
-import usePostSlider from "@/features/slider/hook/usePostSlider";
-import useUpdateSlider from "@/features/slider/hook/useUpdateSlider";
+import usePostSlider from "@/features/slider/hooks/usePostSlider";
+import useUpdateSlider from "@/features/slider/hooks/useUpdateSlider";
 import {
   SLIDER_AUDIENCES,
   SLIDER_MEDIA_TYPES,

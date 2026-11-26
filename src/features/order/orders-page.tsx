@@ -13,8 +13,8 @@ import Search from "@/features/order/components/search&create/search";
 import DeleteOrderDialog from "@/features/order/components/Dialog/delete-order-dialog";
 import UpdateOrderDialog from "@/features/order/components/Dialog/update-order-dialog";
 import { getOrderColumns } from "@/features/order/columns";
-import useGetOrders from "@/features/order/hook/useGetOrders";
-import useStatusLabel from "@/features/order/hook/useStatusLabel";
+import useGetOrders from "@/features/order/hooks/useGetOrders";
+import useStatusLabel from "@/features/order/hooks/useStatusLabel";
 import type { Order } from "@/features/order/types/order";
 
 export default function Orders() {

@@ -14,9 +14,9 @@ import DeleteOrganizationDialog from "@/features/organization/components/Dialog/
 import EditOrganizationDialog from "@/features/organization/components/Dialog/edit-organization-dialog";
 import ReviewOrganizationDialog from "@/features/organization/components/Dialog/review-organization-dialog";
 import { getOrganizationColumns } from "@/features/organization/columns";
-import { useGetOrganizations } from "@/features/organization/hook/useOrganizations";
-import useDebouncedValue from "@/features/organization/hook/useDebouncedValue";
-import useOrganizationLabels from "@/features/organization/hook/useOrganizationLabels";
+import { useGetOrganizations } from "@/features/organization/hooks/useOrganizations";
+import useDebouncedValue from "@/hooks/use-debounced-value";
+import useOrganizationLabels from "@/features/organization/hooks/useOrganizationLabels";
 import type {
   Organization,
   OrganizationType,
